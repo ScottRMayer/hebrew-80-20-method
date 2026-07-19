@@ -1,0 +1,4621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 80/20 Hebrew Method — by Scott Mayer</title>
+<style>
+:root{--ink:#1a2333;--mut:#5b6a80;--bg:#f6f8fb;--card:#ffffff;--acc:#0b66c3;--acc2:#0a8f7b;--line:#dfe6ef;--warn:#b45309;}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 "Segoe UI",system-ui,-apple-system,"Noto Sans Hebrew","Arial Hebrew",sans-serif;color:var(--ink);background:var(--bg);}
+header.bar{position:sticky;top:0;z-index:50;background:#10243e;color:#fff;display:flex;gap:12px;align-items:center;padding:10px 16px;flex-wrap:wrap}
+header.bar b{font-size:15px;letter-spacing:.3px}
+header.bar select{margin-left:auto;max-width:60vw;padding:6px 8px;border-radius:8px;border:none;font-size:14px}
+.hero{background:linear-gradient(135deg,#10243e,#0b66c3);color:#fff;padding:38px 20px 30px;text-align:center}
+.hero h1{margin:0 0 6px;font-size:clamp(24px,4vw,38px)}
+.hero .he{font-size:clamp(20px,3vw,28px);opacity:.9}
+.hero p{max-width:720px;margin:10px auto 0;opacity:.92}
+main{max-width:940px;margin:0 auto;padding:20px 16px 80px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:18px 0 8px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;text-decoration:none;color:var(--ink);box-shadow:0 1px 2px rgba(16,36,62,.06);transition:transform .12s, box-shadow .12s}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(16,36,62,.12)}
+.card b{display:block;margin:6px 0 2px}
+.card small{color:var(--mut)}
+.chip{display:inline-block;background:var(--acc);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px}
+section.doc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:26px 0;box-shadow:0 1px 3px rgba(16,36,62,.07)}
+.secbar{display:flex;justify-content:space-between;align-items:center;margin:-6px 0 8px}
+.secbar .top{font-size:13px;color:var(--acc);text-decoration:none}
+h1{font-size:26px;border-bottom:3px solid var(--acc);padding-bottom:8px;margin-top:8px}
+h2{font-size:21px;color:#10243e;border-bottom:1px solid var(--line);padding-bottom:6px;margin-top:30px}
+h3{font-size:17px;color:var(--acc);margin-top:24px}
+a{color:var(--acc)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef3fa;position:sticky;top:48px}
+tr:nth-child(even) td{background:#fafcff}
+code{background:#eef3fa;border-radius:6px;padding:1px 6px;font-size:14px}
+li{margin:4px 0}
+li.ck{list-style:none;margin-left:-18px}
+li.ck input{margin-right:8px;transform:scale(1.2)}
+blockquote{border-left:4px solid var(--acc2);margin:12px 0;padding:4px 14px;color:var(--mut);background:#f2faf8}
+details.mini{margin:8px 0 14px;background:#f2f6fc;border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+details.mini summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:14px}
+details.mini a{display:block;font-size:14px;padding:2px 0;text-decoration:none}
+#top-btn{position:fixed;right:18px;bottom:18px;background:var(--acc);color:#fff;border:none;border-radius:999px;width:46px;height:46px;font-size:20px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);display:none}
+.notice{background:#fff7ed;border:1px solid #fdba74;border-radius:10px;padding:10px 14px;font-size:14px;color:var(--warn);margin:14px 0}
+footer{color:var(--mut);text-align:center;font-size:13px;padding:30px 10px}
+@media print{header.bar,#top-btn,details.mini,.secbar .top{display:none!important}section.doc{border:none;box-shadow:none;page-break-before:always}.hero{background:#10243e}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <b>The 80/20 Hebrew Method · Scott Mayer</b>
+  <select id="jump" aria-label="Jump to section">
+    <option value="">Jump to section…</option>
+    <option value="sec-00">00 · Start Here</option>
+    <option value="sec-10">10 · Stakes Plan (Day 0)</option>
+    <option value="sec-03">03 · Transliteration Key</option>
+    <option value="sec-01">01 · Master Plan &amp; Design Decisions</option>
+    <option value="sec-02">02 · 90-Day Syllabus</option>
+    <option value="sec-04">04 · Core Vocabulary (400)</option>
+    <option value="sec-05">05 · Verb Tables &amp; Prepositions</option>
+    <option value="sec-06">06 · Drills: Weeks 1–3 + Templates</option>
+    <option value="sec-07">07 · Spaced Repetition</option>
+    <option value="sec-08">08 · Immersion Guide</option>
+    <option value="sec-09">09 · The Gauntlet &amp; Mocks</option>
+  </select>
+</header>
+<div class="hero">
+  <h1>The 80/20 Hebrew Method <span class="he">· עברית ב-90 יום</span></h1>
+  <p style="font-size:18px;font-weight:600">Hebrew in 90 Days · by Scott Mayer</p>
+  <p>Reverse-engineered from one test: a 15-minute live, unscripted, English-free conversation with a native Israeli speaker on Day 90.</p>
+  <p style="font-size:14px;opacity:.85">Everything in blue is tappable. Checkboxes save automatically on this device.</p>
+</div>
+<main>
+  <h2 id="toc" style="border:none">Contents <small style="font-weight:400;color:var(--mut)">(in the order you should read them)</small></h2>
+  <div class="grid"><a class="card" href="#sec-00"><span class="chip">00</span><b>Start Here</b><small>Team, tools, weekly rhythm, the 60-minute day</small></a>
+<a class="card" href="#sec-10"><span class="chip">10</span><b>Stakes Plan (Day 0)</b><small>Commitment devices — do these before Day 1</small></a>
+<a class="card" href="#sec-03"><span class="chip">03</span><b>Transliteration Key</b><small>One page. Learn it once</small></a>
+<a class="card" href="#sec-01"><span class="chip">01</span><b>Master Plan &amp; Design Decisions</b><small>The method, the 80/20 cut list, phases, milestones</small></a>
+<a class="card" href="#sec-02"><span class="chip">02</span><b>90-Day Syllabus</b><small>Every study day: focus, drill, review, immersion</small></a>
+<a class="card" href="#sec-04"><span class="chip">04</span><b>Core Vocabulary (400)</b><small>Ranked, themed, week-tagged, gender-marked</small></a>
+<a class="card" href="#sec-05"><span class="chip">05</span><b>Verb Tables &amp; Prepositions</b><small>Present tense, 4 forms; the 5 inflected prepositions</small></a>
+<a class="card" href="#sec-06"><span class="chip">06</span><b>Drills: Weeks 1–3 + Templates</b><small>Ready-to-run daily drills and dialogues</small></a>
+<a class="card" href="#sec-07"><span class="chip">07</span><b>Spaced Repetition</b><small>Anki settings + the 3-touch speaking rule</small></a>
+<a class="card" href="#sec-08"><span class="chip">08</span><b>Immersion Guide</b><small>Shows, music, podcasts — matched to each phase</small></a>
+<a class="card" href="#sec-09"><span class="chip">09</span><b>The Gauntlet &amp; Mocks</b><small>Day-90 format, rubric, 3 mock versions</small></a></div>
+  <div class="notice"><b>Flagged guesses:</b> word rankings are frequency-informed judgment, not corpus-exact; media availability varies by region — verify links before Week 1; holiday dates depend on your start date (check <a href="https://www.hebcal.com" target="_blank" rel="noopener">hebcal.com</a>).</div>
+  <section class="doc" id="sec-00"><div class="secbar"><span class="chip">00</span><a class="top" href="#toc">↑ Contents</a></div><h1>The 80/20 Hebrew Method</h1>
+<h3>Hebrew in 90 Days · by Scott Mayer</h3>
+<p><strong>Goal (Day 90 "Gauntlet"):</strong> a 15-minute live, unscripted, English-free video conversation with a native Israeli speaker — self-intro, explain your work, ask and answer questions, handle a surprise topic, keep it alive.</p>
+<p>Everything in this course is reverse-engineered from that test.</p>
+<h2>About this method</h2>
+<p>The 80/20 Hebrew Method applies a strict Pareto filter to Modern Israeli Hebrew: deconstruct the skill, keep only the ~20% of the language that produces ~80% of real conversational ability, sequence it for the fastest possible time-to-speaking, and lock it in with real stakes. No textbook order, no filler — every one of the 78 study days is reverse-engineered from the Day-90 test.</p>
+<h2>The files</h2>
+<ol>
+<li><a href="#sec-01">01 · Master Plan &amp; Design Decisions</a> — the method breakdown, 80/20 include/exclude list, 4-phase arc, weekly milestones, and key design decisions.</li>
+<li><a href="#sec-02">02 · 90-Day Syllabus</a> — every study day: focus, new material, drill, review, immersion.</li>
+<li><a href="#sec-03">03 · Transliteration Key</a> — read this before anything else. One page.</li>
+<li><a href="#sec-04">04 · Core Vocabulary (400)</a> — the ranked core set, themed, week-tagged, gender-marked.</li>
+<li><a href="#sec-05">05 · Verb Tables &amp; Prepositions</a> — present-tense tables for the priority verbs + the 5 inflected prepositions.</li>
+<li><a href="#sec-06">06 · Drills: Weeks 1–3 + Templates</a> — ready-to-run daily drills and dialogues for days 1–18, plus templates for weeks 4–13.</li>
+<li><a href="#sec-07">07 · Spaced Repetition</a> — the review schedule (<a href="https://apps.ankiweb.net" target="_blank" rel="noopener">Anki</a> settings + speak-it-aloud recycling rules).</li>
+<li><a href="#sec-08">08 · Immersion Guide</a> — specific shows/music/podcasts per phase, with instructions.</li>
+<li><a href="#sec-09">09 · The Gauntlet &amp; Mocks</a> — exact Day-90 format, scoring rubric, 3 escalating mock gauntlets.</li>
+<li><a href="#sec-10">10 · Stakes Plan (Day 0)</a> — commitment devices. Do these on Day 1, before you study anything.</li>
+</ol>
+<h2>Weekly rhythm and the Shabbat rule</h2>
+<ul>
+<li><strong>Study days: Sunday–Friday (6 days).</strong> The Friday session happens before sundown. <strong>No study Friday sundown → Saturday night</strong>, ever.</li>
+<li><strong>Holiday rule:</strong> the plan is calendar-agnostic. When a Jewish holiday lands on a study day, that day becomes a rest day and the whole plan shifts forward one day — you never skip content, you slide it. Weeks 12–13 contain built-in buffer days to absorb this. Before starting, check a Hebrew calendar (<a href="https://www.hebcal.com" target="_blank" rel="noopener">hebcal.com</a>) for holidays in your 90-day window and pre-mark them.</li>
+<li><strong>Daily budget: 60 minutes</strong>, one block, phone away. Density over duration — 60 focused minutes, not 90 leaky ones.</li>
+</ul>
+<h2>Tools to set up on Day 0 (before Day 1)</h2>
+<ol>
+<li><strong><a href="https://apps.ankiweb.net" target="_blank" rel="noopener">Anki</a></strong> (free, desktop + phone) — you'll build your deck from <a href="#sec-04">04 · Core Vocabulary (400)</a>. Settings in <a href="#sec-07">07 · Spaced Repetition</a>.</li>
+<li><strong><a href="https://www.italki.com" target="_blank" rel="noopener">iTalki</a> (or <a href="https://preply.com" target="_blank" rel="noopener">Preply</a>)</strong> — book a tutor NOW. You need: 2×/week from Week 4, 3×/week from Week 8. Book and prepay the Day-90 gauntlet conversation immediately (see stakes plan).</li>
+<li><strong><a href="https://www.pealim.com" target="_blank" rel="noopener">Pealim.com</a></strong> — free verb-conjugation lookup. Your safety net.</li>
+<li><strong>A voice recorder app</strong> — you record yourself every week from Day 6.</li>
+<li><strong><a href="https://www.morfix.co.il" target="_blank" rel="noopener">Morfix</a> or <a href="https://context.reverso.net/translation/hebrew-english/" target="_blank" rel="noopener">Reverso Context</a></strong> — dictionary. Use sparingly; the 400 list is your universe.</li>
+</ol>
+<h2>How a 60-minute day works (default template)</h2>
+<table>
+<thead>
+<tr>
+<th>Minutes</th>
+<th>Block</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Anki review (all due cards, out loud, standing up)</td>
+</tr>
+<tr>
+<td>10–20</td>
+<td>Script/reading (weeks 1–4) or listening warm-up (week 5+)</td>
+</tr>
+<tr>
+<td>20–40</td>
+<td>New material + pattern drill (from the syllabus)</td>
+</tr>
+<tr>
+<td>40–55</td>
+<td>Output: dialogue, self-talk, shadowing, or tutor session (tutor days replace this + drill block)</td>
+</tr>
+<tr>
+<td>55–60</td>
+<td>Log one sentence about what was hard; queue tomorrow</td>
+</tr>
+</tbody>
+</table>
+<p>Start with <a href="#sec-10">10 · Stakes Plan (Day 0)</a>. Then <a href="#sec-03">03 · Transliteration Key</a>. Then Day 1.
+</p></section>
+<section class="doc" id="sec-10"><div class="secbar"><span class="chip">10</span><a class="top" href="#toc">↑ Contents</a></div><h1>Stakes Plan</h1>
+<p>Do all five on <strong>Day 0</strong> — before you learn a single word. Motivation is what you feel on Day 1; stakes are what carry you through Day 47.</p>
+<h2>1. Book the gauntlet FIRST (the anchor)</h2>
+<p>Today: open <a href="https://www.italki.com" target="_blank" rel="noopener">iTalki</a>/<a href="https://preply.com" target="_blank" rel="noopener">Preply</a>, find a native Israeli conversation partner, and <strong>book + prepay the Day-90 session</strong> (count 13 weeks from your start Sunday, land on a Sunday, pre-check <a href="https://www.hebcal.com" target="_blank" rel="noopener">hebcal.com</a> for holidays). Message them the partner page from <a href="#sec-09">file 09</a>. A real human with a calendar slot converts "someday" into an appointment. While you're there, prepay your first month of tutor sessions (2×/week for weeks 4–7).</p>
+<h2>2. Anti-charity escrow (the teeth)</h2>
+<p>Write a check or set up a payment of <strong>$300–500</strong> (enough to hurt) to an organization you'd be embarrassed to fund. Give it to a trusted friend — the referee — with written trigger rules:
+- Released if you miss <strong>more than 2 study days in any week</strong> (Shabbat/holidays don't count as misses — the slide rule in the syllabus handles them), OR
+- you skip any of the 3 mock gauntlets, OR
+- you cancel Day 90 for any reason other than the holiday-slide or a genuine emergency the referee accepts.
+Not released for <em>failing</em> the gauntlet — the stakes protect the process, not the outcome. Failing while fully showing up costs you nothing but a rematch. (<a href="https://www.beeminder.com" target="_blank" rel="noopener">Beeminder</a> or <a href="https://www.stickk.com" target="_blank" rel="noopener">stickK</a> can automate this if you prefer software to a friend — flag: verify current service status before relying on either.)</p>
+<h2>3. Public declaration (the audience)</h2>
+<p>Today, post — social media, or a group chat with ≥10 people who know you: <em>"I'm learning Hebrew from zero. On [date] I'm having a 15-minute unscripted conversation in Hebrew with an Israeli, on video, no English. I'll post the video — pass or fail."</em> The "pass or fail" clause is essential: it removes the quiet exit.</p>
+<h2>4. Weekly proof-of-work (the drumbeat)</h2>
+<p>Every Friday before Shabbat you send that week's recording (the syllabus checkpoint) to one designated person — the referee or another friend. Their only job: reply with the week number, confirming receipt. A missed Friday recording counts as a missed day under rule 2. Thirteen recordings also become a progress archive that will genuinely astonish you around Week 9.</p>
+<h2>5. The never-miss-twice rule (the safety net)</h2>
+<p>Life will eat a day. The rule: <strong>a single missed day is a slide, never a spiral</strong> — do the missed day's plan on the next study day; everything shifts; buffer absorbs it. What's forbidden is missing twice in a row: two consecutive misses = referee gets notified and you owe a double session (the 60-min plan split across morning/evening) within 48 hours. Design principle: make quitting administratively harder than continuing.</p>
+<hr />
+<p><strong>Cost of the whole system:</strong> ~$300–450 for tutors (≈28 sessions at community-tutor rates), $0–500 escrowed but recoverable by simply showing up, and one hour a day. That's the entire price of a language.</p>
+<p><strong>B'hatzlakha (בהצלחה) — good luck. See you at the gauntlet.</strong></p></section>
+<section class="doc" id="sec-03"><div class="secbar"><span class="chip">03</span><a class="top" href="#toc">↑ Contents</a></div><h1>Transliteration Key</h1>
+<p>Used identically in every file. Learn it once; it never changes.</p>
+<h2>Consonants</h2>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Sound</th>
+<th>Hebrew letters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>'</td>
+<td>glottal stop / slight catch (as in "uh-oh")</td>
+<td>א alef, ע ayin</td>
+</tr>
+<tr>
+<td>b</td>
+<td>b</td>
+<td>בּ bet</td>
+</tr>
+<tr>
+<td>v</td>
+<td>v</td>
+<td>ב vet, ו vav</td>
+</tr>
+<tr>
+<td>g</td>
+<td>g (always hard, as in "go")</td>
+<td>ג gimel</td>
+</tr>
+<tr>
+<td>d</td>
+<td>d</td>
+<td>ד dalet</td>
+</tr>
+<tr>
+<td>h</td>
+<td>h</td>
+<td>ה he</td>
+</tr>
+<tr>
+<td>z</td>
+<td>z</td>
+<td>ז zayin</td>
+</tr>
+<tr>
+<td><strong>kh</strong></td>
+<td>throaty "ch" as in Scottish "loch" — NEVER "ch" as in "chair"</td>
+<td>ח khet, כ khaf</td>
+</tr>
+<tr>
+<td>t</td>
+<td>t</td>
+<td>ט tet, ת tav</td>
+</tr>
+<tr>
+<td>y</td>
+<td>y</td>
+<td>י yod</td>
+</tr>
+<tr>
+<td>k</td>
+<td>k</td>
+<td>כּ kaf, ק kuf</td>
+</tr>
+<tr>
+<td>l</td>
+<td>l</td>
+<td>ל lamed</td>
+</tr>
+<tr>
+<td>m</td>
+<td>m</td>
+<td>מ mem</td>
+</tr>
+<tr>
+<td>n</td>
+<td>n</td>
+<td>נ nun</td>
+</tr>
+<tr>
+<td>s</td>
+<td>s</td>
+<td>ס samekh, שׂ sin</td>
+</tr>
+<tr>
+<td>p</td>
+<td>p</td>
+<td>פּ pe</td>
+</tr>
+<tr>
+<td>f</td>
+<td>f</td>
+<td>פ fe</td>
+</tr>
+<tr>
+<td><strong>tz</strong></td>
+<td>"ts" as in "cats"</td>
+<td>צ tzadi</td>
+</tr>
+<tr>
+<td><strong>r</strong></td>
+<td>guttural, from the back of the throat (like French r)</td>
+<td>ר resh</td>
+</tr>
+<tr>
+<td>sh</td>
+<td>sh</td>
+<td>שׁ shin</td>
+</tr>
+</tbody>
+</table>
+<h2>Vowels (always pure, Spanish-style — never diphthongized)</h2>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Sound</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a</td>
+<td>"father"</td>
+</tr>
+<tr>
+<td>e</td>
+<td>"bed"</td>
+</tr>
+<tr>
+<td>i</td>
+<td>"machine"</td>
+</tr>
+<tr>
+<td>o</td>
+<td>"or" (short, pure)</td>
+</tr>
+<tr>
+<td>u</td>
+<td>"flu"</td>
+</tr>
+<tr>
+<td>ai / ei / oi / ui</td>
+<td>a+i, e+i, o+i, u+i glides (ulai, beit, goi, khui)</td>
+</tr>
+</tbody>
+</table>
+<h2>Stress rule</h2>
+<p><strong>Default: stress the LAST syllable</strong> (shalom → sha-LOM, toda → to-DA).
+When stress is NOT final, the stressed syllable is written in CAPS: <strong>YE</strong>led, <strong>BO</strong>ker, <strong>MA</strong>yim, sa<strong>BA</strong>ba.</p>
+<h2>Three sounds that make or break you</h2>
+<ol>
+<li><strong>kh</strong> — practice gargling without water. <code>khamesh, lekhem, sameakh</code>.</li>
+<li><strong>r</strong> — never roll it with the tongue tip; it lives next to kh in the throat. <code>rega, boker, khaver</code>.</li>
+<li><strong>'</strong> (ayin/alef) — a tiny catch: <code>yodea = yo-DE-a</code>, <code>shoma'at = sho-MA-at</code>, <code>be'aya = be-a-YA</code>.</li>
+</ol>
+<h2>Script policy (the 80/20 cut)</h2>
+<ul>
+<li>You learn to <strong>read print (block) letters</strong> only — 10 min/day, weeks 1–3, recognition only.</li>
+<li><strong>No handwriting, no cursive, no full nikud (vowel-point) mastery.</strong> Nikud appears in materials only as a pronunciation crutch.</li>
+<li>Transliteration is primary through Week 4. Weeks 5–7: Hebrew + transliteration side by side. Week 8+: Hebrew script first, translit only for new words.</li>
+</ul></section>
+<section class="doc" id="sec-01"><div class="secbar"><span class="chip">01</span><a class="top" href="#toc">↑ Contents</a></div><h1>The Master Plan</h1>
+<p><strong>The 80/20 Hebrew Method · by Scott Mayer</strong></p>
+<h2>1. The Method: Deconstruct → Select → Sequence → Stakes</h2>
+<h3>Deconstruct — what "pass the gauntlet" actually requires</h3>
+<p>The Day-90 test decomposes into six components. Nothing else earns a minute of study time.</p>
+<ol>
+<li><strong>Sound production</strong> — intelligible kh / r / tz / ayin, pure vowels, final-syllable stress.</li>
+<li><strong>A present-tense verb engine</strong> — ~45 verbs × 4 forms (m.sg / f.sg / m.pl / f.pl) covers essentially all real-time self-expression.</li>
+<li><strong>The noun frame</strong> — gender + agreement, copula drop ("ani more" = I'm a teacher), yesh/ein li (have/don't have), 5 inflected prepositions (shel, le-, et, im, al).</li>
+<li><strong>The question toolkit</strong> — ma, mi, eifo, le'an, me'eifo, matai, lama, eikh, kama, eize — both asking and instantly parsing.</li>
+<li><strong>~400 highest-frequency words</strong> + a personal lexicon (~15 words about YOUR work and life).</li>
+<li><strong>Repair &amp; flow skills</strong> — keeping a conversation alive without English: od pa'am? (again?), le'at bevakasha (slowly please), ma zot omeret? (what does that mean?), eikh omrim <strong><em>? (how do you say </em></strong>?), plus filler glue (az, ke'ilu, be'emet, stam).</li>
+</ol>
+<h3>Select — the 80/20 cut list (explicit)</h3>
+<table>
+<thead>
+<tr>
+<th>INCLUDE (the ~20%)</th>
+<th>EXCLUDE (deliberately, until after Day 90)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Present tense only (4 forms per verb)</td>
+<td><strong>Past and future tense</strong> — you time-shift with words: etmol (yesterday), makhar (tomorrow), kvar (already), od lo (not yet)</td>
+</tr>
+<tr>
+<td>Gender + agreement (noun/adjective/verb)</td>
+<td><strong>The full binyan system</strong> — you memorize surface forms; <a href="https://www.pealim.com" target="_blank" rel="noopener">Pealim.com</a> is the lookup</td>
+</tr>
+<tr>
+<td>All 10 pronouns</td>
+<td><strong>Cursive handwriting</strong> — zero</td>
+</tr>
+<tr>
+<td>5 inflected prepositions: shel, le-, et, im, al</td>
+<td><strong>Full nikud mastery</strong> — pronunciation crutch only</td>
+</tr>
+<tr>
+<td>Question words (all 10)</td>
+<td><strong>Literary/liturgical/news register</strong> — spoken Tel-Aviv Hebrew only</td>
+</tr>
+<tr>
+<td>Copula drop + ze/zot + yesh/ein</td>
+<td><strong>Construct state (smikhut) rules</strong> — learned as frozen chunks only (beit sefer, sof shavua)</td>
+</tr>
+<tr>
+<td>~400 core words + 15 personal words</td>
+<td><strong>Vocabulary beyond ~415 words</strong> — a hard cap; depth of use beats breadth</td>
+</tr>
+<tr>
+<td>Print-letter reading (recognition)</td>
+<td><strong>Writing/typing fluency</strong> — reading only</td>
+</tr>
+<tr>
+<td>Numbers 1–10, tens, 100, 1000 (feminine counting forms)</td>
+<td><strong>Dual forms, ordinal numbers past "first," masculine counting forms</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>Sequence — fastest time-to-speaking, not textbook order</h3>
+<p>Speaking starts Day 1 (survival phrases before you can read a single letter). Script runs as a 10-min daily side-channel, never a gate. Verbs enter Week 3, live tutors Week 4 — far earlier than any textbook, because the gauntlet is a live conversation and live reps are the only currency that converts.</p>
+<h3>Stakes — see <a href="#sec-10">10 · Stakes Plan (Day 0)</a>. Non-optional; executed Day 0.</h3>
+<h2>2. The Four-Phase Arc</h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Weeks</th>
+<th>Days</th>
+<th>Theme</th>
+<th>Exit criterion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Foundation</strong></td>
+<td>1–3</td>
+<td>1–18</td>
+<td>Sounds, script recognition, copula-drop sentences, first 10 verbs, 100 words</td>
+<td>90-sec recorded self-intro monologue, intelligible</td>
+</tr>
+<tr>
+<td><strong>2. Engine</strong></td>
+<td>4–7</td>
+<td>19–42</td>
+<td>The present-tense verb engine, prepositions, questions; live tutors 2×/wk from Day 20</td>
+<td>Hold a 15-min tutor conversation with repair kit, ~230 words</td>
+</tr>
+<tr>
+<td><strong>3. Volume</strong></td>
+<td>8–10</td>
+<td>43–60</td>
+<td>Massed speaking (tutor 3×/wk), native audio, opinions, conversation glue; ~320 words</td>
+<td>Mock Gauntlet #1 scored ≥10/20</td>
+</tr>
+<tr>
+<td><strong>4. Gauntlet Prep</strong></td>
+<td>11–13</td>
+<td>61–78 (+buffer)</td>
+<td>Personal script bank, surprise-topic training, Mocks #2 and #3, taper</td>
+<td><strong>Day 90: pass ≥14/20</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>3. Weekly Milestones</h2>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>You can now…</th>
+<th>Vocab</th>
+<th>Checkpoint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Greet, thank, apologize; say who you are; survive with the repair kit</td>
+<td>33</td>
+<td>Record 30-sec intro</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Talk about family and possessions (shel, yesh li); read ~2/3 of the alphabet</td>
+<td>68</td>
+<td>Record 60-sec "me + my family"</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Use 10 verbs in all 4 forms; say where you live/work, what you want/like</td>
+<td>104</td>
+<td>Record 90-sec monologue; Week-3 self-check (see drills file)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Survive a live 25-min tutor session</strong> (Day 20 — first one); order food, express wants</td>
+<td>137</td>
+<td>Tutor debrief: 3 things that broke down</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Numbers, time, days; narrate your daily schedule in present tense</td>
+<td>172</td>
+<td>Tell your full day aloud in 2 min</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Get around a city; ask/give directions; say where you're going</td>
+<td>202</td>
+<td>Record 3-min monologue: my city / my routine</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Feelings, opinions ("ani khoshev she-…"), adjectives with agreement</td>
+<td>232</td>
+<td>15 min of a tutor session with zero English</td>
+</tr>
+<tr>
+<td>8</td>
+<td>First 30-min all-Hebrew tutor session; watch native TV with Hebrew subs</td>
+<td>262</td>
+<td>Tutor confirms: comprehensible throughout</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Argue a simple opinion for 2 min; use conversation glue naturally</td>
+<td>292</td>
+<td>Record 2-min opinion piece</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Hobbies/free-time talk; <strong>MOCK GAUNTLET #1</strong> (8 min)</td>
+<td>320</td>
+<td>Score ≥10/20</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Explain your work fluently (personal lexicon); <strong>MOCK #2</strong> (12 min, surprise topic)</td>
+<td>350</td>
+<td>Score ≥12/20</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Full 15-min conversations; <strong>MOCK #3</strong> (full dress rehearsal, stranger)</td>
+<td>380</td>
+<td>Score ≥14/20</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Taper, drill the fix-list from Mock #3, rest Day 89</td>
+<td>400+15</td>
+<td><strong>DAY 90: THE GAUNTLET</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>4. Design Decisions — what got cut, moved, or fixed (and why)</h2>
+<p>Ten places where this method deliberately breaks from how language courses are usually built:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Area</th>
+<th>The usual approach</th>
+<th>What this method does</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Sequencing</td>
+<td>Week 1 as an "alphabet week" — all script, no speech</td>
+<td>Script cut to a 10-min/day side-channel (recognition only); speaking starts Day 1, hour 1</td>
+<td>Sequencing for time-to-speaking; the gauntlet has zero reading</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Transliteration</td>
+<td>Systems that mix "ch" and "kh" for ח/כ, and mark stress inconsistently</td>
+<td>One symbol (kh); stress = final by default, CAPS otherwise; key frozen in <a href="#sec-03">file 03</a></td>
+<td>A wobbling transliteration silently teaches wrong pronunciation</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Drills</td>
+<td>Drilling only masculine verb forms ("ani rotze")</td>
+<td>Every drill forces all 4 forms; learner drills their own gender first, then the other three</td>
+<td>Gender agreement is IN the 80/20; a speaker who can't say "at rotza" fails real conversation</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Vocabulary</td>
+<td>~60 tourist words (airport, luggage, hotel, museum…)</td>
+<td>Cut them all; replaced with conversation glue (az, ke'ilu, stam, mamash, be'etzem, davka…) and question-handling words</td>
+<td>The gauntlet is a conversation, not a trip; glue words are what natives actually say every sentence</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Vocabulary</td>
+<td>Word lists that creep to 500+</td>
+<td>Hard cap at 400 + 15 personal slots; overflow deleted, not appendixed</td>
+<td>The cap is the method; a soft cap always leaks</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Daily load</td>
+<td>Stacking 80–95 min of daily work (SRS + script + drill + immersion)</td>
+<td>60-min hard budget: new-word cap of 8/day after Week 4, immersion capped at 10–15 min and made the warm-up, not an add-on</td>
+<td>One sustainable hour × 78 days beats heroic weeks 1–2 and a Week-5 collapse</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Speaking</td>
+<td>First live tutor session around Week 7</td>
+<td>Moved to Day 20 (Week 4), 2×/week, rising to 3×/week Week 8</td>
+<td>The test is live conversation; 9 weeks of live reps vs 6 is the single biggest pass-probability lever</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Repair kit</td>
+<td>Repair phrases ("od pa'am?", "ma zot omeret?") as late "advanced" material</td>
+<td>Moved to Day 5; drilled weekly forever</td>
+<td>Repair kit is what lets a 400-word speaker survive 15 unscripted minutes; it must be automatic, not fresh</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Immersion</td>
+<td>Recommending Fauda and Shtisel to beginners</td>
+<td>Phase 1–2 use <a href="https://open.spotify.com/search/Streetwise+Hebrew" target="_blank" rel="noopener">Streetwise Hebrew</a> podcast + kids' TV + sitcom clips; native drama only Week 8+, with a 3-pass method</td>
+<td>Fauda is half Arabic, Shtisel half Yiddish, both far too fast; wrong input teaches learned helplessness</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Calendar</td>
+<td>Pinning the plan to specific calendar dates and guessing holiday dates</td>
+<td>Calendar-agnostic: Sun–Fri study, Shabbat off, any holiday slides the plan (buffer built into weeks 12–13); learner pre-marks holidays via <a href="https://www.hebcal.com" target="_blank" rel="noopener">hebcal.com</a></td>
+<td>Holiday dates depend on the start date; a rule is robust, a guessed calendar is wrong</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Flagged uncertainties (honesty section):</strong> word ranking is based on spoken-Hebrew frequency judgment, not a proprietary corpus — treat rank as approximate, week-tags as the real signal. Media availability (<a href="#sec-08">file 08</a>) varies by region — verify before relying on any single show. Holiday dates depend on yo</p></section>
+<section class="doc" id="sec-02"><div class="secbar"><span class="chip">02</span><a class="top" href="#toc">↑ Contents</a></div><h1>The 90-Day Syllabus</h1>
+<p>78 study days: <strong>Sunday–Friday, Shabbat off.</strong> Friday sessions end before sundown. Holiday = rest day; everything slides forward (buffer lives in Week 13). Day numbers below are STUDY days; calendar Day 90 = the gauntlet.</p>
+<p>Every day fits the 60-minute template in the README. "Drill" items for Weeks 1–3 are written out in full in <a href="#sec-06">06 · Drills: Weeks 1–3 + Templates</a>; Weeks 4+ use the templates at the end of that file. "Immersion" items reference <a href="#sec-08">08 · Immersion Guide</a>. Vocab numbers reference <a href="#sec-04">04 · Core Vocabulary (400)</a>.</p>
+<p><strong>Script side-channel (Weeks 1–3, 10 min/day):</strong> learn print letters in this order — W1: א ב ג ד ה ו ז ח ט י כ ל (12 letters). W2: מ נ ס ע פ צ ק ר ש ת + final forms ך ם ן ף ץ. W3: daily reading of your own vocab list in Hebrew script.</p>
+<hr />
+<h2>PHASE 1 — FOUNDATION (Weeks 1–3)</h2>
+<h3>Week 1 — Sounds, survival, "I am"</h3>
+<ul>
+<li><strong>D1 (Sun)</strong> · Focus: the 3 killer sounds + survival 10. New: vocab 1–6, 21–24; kh/r/tz drill. Drill: <a href="#sec-06">06</a>→Day 1. Review: none yet — set up <a href="https://apps.ankiweb.net" target="_blank" rel="noopener">Anki</a> tonight. Immersion: listen to one Israeli song (<a href="#sec-08">08</a>→Phase 1 playlist), just absorb the sound.</li>
+<li><strong>D2 (Mon)</strong> · Focus: pronouns + copula drop. New: vocab 7–17; "ani Scott," "ze kafe," "hi khavera." Drill: <a href="#sec-06">06</a>→Day 2. Review: <a href="https://apps.ankiweb.net" target="_blank" rel="noopener">Anki</a> (D1 words). Immersion: same song; hum along.</li>
+<li><strong>D3 (Tue)</strong> · Focus: ze/zot + tov; "ma ze?" New: vocab 18–20, 25–26. Drill: <a href="#sec-06">06</a>→Day 3. Review: Anki. Immersion: <a href="https://open.spotify.com/search/Streetwise+Hebrew" target="_blank" rel="noopener">Streetwise Hebrew</a> podcast, any beginner episode — 10 min.</li>
+<li><strong>D4 (Wed)</strong> · Focus: where-from and where-at. New: "ani mi-…", "ani po"; vocab 27–28. Drill: <a href="#sec-06">06</a>→Day 4. Review: Anki + redo D2 point-and-say. Immersion: song #2; find one word you know.</li>
+<li><strong>D5 (Thu)</strong> · Focus: THE REPAIR KIT (this saves you on Day 90). New: vocab 29–33 + phrases 376–380 (recognition + rote). Drill: <a href="#sec-06">06</a>→Day 5. Review: Anki. Immersion: Streetwise 10 min.</li>
+<li><strong>D6 (Fri)</strong> · Focus: weekly integration. New: nothing. Drill: <a href="#sec-06">06</a>→Day 6 (run all dialogues back to back). Review: full Anki + every drill this week once. <strong>Checkpoint: record a 30-second self-intro</strong> (shalom, ani <strong><em>, ani mi-</em></strong>, naim me'od). Send to accountability partner before Shabbat.</li>
+</ul>
+<h3>Week 2 — My people, my stuff</h3>
+<ul>
+<li><strong>D7 (Sun)</strong> · Focus: names &amp; family. New: vocab 34–49. Drill: <a href="#sec-06">06</a>→Day 7. Review: Anki. Immersion: song; read letters you know in its title.</li>
+<li><strong>D8 (Mon)</strong> · Focus: shel + possessives. New: vocab 50, 53; sheli/shelkha/shelakh/shelo/shela (<a href="#sec-05">05</a>→prepositions). Drill: <a href="#sec-06">06</a>→Day 8. Review: Anki. Immersion: Streetwise 10 min.</li>
+<li><strong>D9 (Tue)</strong> · Focus: yesh li / ein li. New: vocab 51–52; "yesh li akh," "ein li zman." Drill: <a href="#sec-06">06</a>→Day 9. Review: Anki + D8 chain. Immersion: kids' clip (<a href="#sec-08">08</a>→Phase 1), 5 min.</li>
+<li><strong>D10 (Wed)</strong> · Focus: gender &amp; adjective agreement. New: vocab 56–60; yeled katan / yalda ktana. Drill: <a href="#sec-06">06</a>→Day 10. Review: Anki. Immersion: song; shadow the chorus line once.</li>
+<li><strong>D11 (Thu)</strong> · Focus: from/in + countries &amp; languages. New: vocab 54–55, 61–68. Drill: <a href="#sec-06">06</a>→Day 11. Review: Anki. Immersion: Streetwise 10 min.</li>
+<li><strong>D12 (Fri)</strong> · Focus: integration. Drill: <a href="#sec-06">06</a>→Day 12 (family monologue build). Review: all Week 1–2 dialogues. <strong>Checkpoint: record 60 seconds — me + my family</strong> (yesh li…, ha-mishpakha sheli…). Send it.</li>
+</ul>
+<h3>Week 3 — The verb engine ignites</h3>
+<ul>
+<li><strong>D13 (Sun)</strong> · Focus: first verbs — rotze/ohev, ALL 4 forms. New: vocab 69–70; table <a href="#sec-05">05</a>→Tier 1. Drill: <a href="#sec-06">06</a>→Day 13. Review: Anki. Immersion: song of the week.</li>
+<li><strong>D14 (Mon)</strong> · Focus: gar/oved/lomed + be-. New: vocab 71–73, 79–85. Drill: <a href="#sec-06">06</a>→Day 14. Review: Anki + D13 forms aloud. Immersion: Streetwise.</li>
+<li><strong>D15 (Tue)</strong> · Focus: medaber/mevin/yodea + languages. New: vocab 74–76, 86–91. Drill: <a href="#sec-06">06</a>→Day 15. Review: Anki. Immersion: kids' clip 5 min — count words you catch.</li>
+<li><strong>D16 (Wed)</strong> · Focus: negation + quantity. New: vocab 77–78, 98–101 ("ani lo mevin," "ktzat ivrit"). Drill: <a href="#sec-06">06</a>→Day 16. Review: Anki. Immersion: song, shadow 2 lines.</li>
+<li><strong>D17 (Thu)</strong> · Focus: questions with verbs. New: vocab 92–97, 102–104 ("eifo ata gar?", "lama? ki…"). Drill: <a href="#sec-06">06</a>→Day 17. Review: Anki. Immersion: Streetwise.</li>
+<li><strong>D18 (Fri)</strong> · Focus: PHASE GATE. Drill: <a href="#sec-06">06</a>→Day 18 + Week-3 self-check (in drills file). Review: everything. <strong>Checkpoint: record a 90-second monologue</strong> (who I am, family, where I live, work, what I like). Book next week's 2 tutor sessions NOW.</li>
+</ul>
+<hr />
+<h2>PHASE 2 — ENGINE (Weeks 4–7) · Tutor 2×/week (suggested: Mon &amp; Thu)</h2>
+<p>Tutor-day structure: 10 min Anki → 5 min prep your "agenda card" (3 things to say, 2 questions to ask) → 30 min session → 10 min debrief (write the 3 breakdowns; they become drill fodder). Non-tutor days follow the default template with drill templates T1–T4 (end of <a href="#sec-06">file 06</a>).</p>
+<h3>Week 4 — Food, wants, first live contact</h3>
+<ul>
+<li><strong>D19 (Sun)</strong> · Focus: food nouns + okhel/shote. New: vocab 105–124 (cap: learn 12 today, 8 tomorrow). Drill: T1 substitution — "ani rotze/ohev X." Review: Anki. Immersion: <a href="https://www.youtube.com/results?search_query=%D7%A7%D7%95%D7%A4%D7%94+%D7%A8%D7%90%D7%A9%D7%99%D7%AA" target="_blank" rel="noopener">Kupa Rashit</a> clip #1 with Hebrew subs (<a href="#sec-08">08</a>→Phase 2, 3-pass method).</li>
+<li><strong>D20 (Mon)</strong> · <strong>TUTOR #1.</strong> Focus: survive 25 minutes. Agenda: self-intro, family, where you live; use repair kit liberally. Review: Anki. Immersion: none (tutor day).</li>
+<li><strong>D21 (Tue)</strong> · Focus: efshar + ordering. New: vocab 125–132. Drill: T2 role-play — café scene, both roles aloud. Review: tutor-debrief items ×5 each. Immersion: song of the week.</li>
+<li><strong>D22 (Wed)</strong> · Focus: meals &amp; times of day. New: vocab 133–137; ose (108). Drill: T1 — "ba-boker ani shote kafe." Review: Anki. Immersion: <a href="https://www.youtube.com/results?search_query=%D7%A7%D7%95%D7%A4%D7%94+%D7%A8%D7%90%D7%A9%D7%99%D7%AA" target="_blank" rel="noopener">Kupa Rashit</a> clip #1, pass 2.</li>
+<li><strong>D23 (Thu)</strong> · <strong>TUTOR #2.</strong> Agenda: order food from tutor-as-waiter; ask THEM 3 questions. Review: Anki. Immersion: none.</li>
+<li><strong>D24 (Fri)</strong> · Focus: integration. Drill: T3 — 2-min monologue "yom shel okhel" (a day of food). Review: week's Anki + breakdown list. <strong>Checkpoint: write (translit fine) your 3 breakdowns + fixes.</strong> Send recording.</li>
+</ul>
+<h3>Week 5 — Numbers &amp; time</h3>
+<ul>
+<li><strong>D25 (Sun)</strong> · Focus: numbers 1–10. New: vocab 138–147. Drill: T1 — count objects at home aloud; phone numbers. Review: Anki. Immersion: Kupa clip #2 pass 1.</li>
+<li><strong>D26 (Mon)</strong> · <strong>TUTOR #3.</strong> Agenda: numbers game (tutor says, you write; you say, tutor writes); ages, prices. Review: Anki.</li>
+<li><strong>D27 (Tue)</strong> · Focus: tens, time. New: vocab 148–154 ("ma ha-sha'a?"). Drill: T1 — clock drill, say 10 random times. Review: Anki. Immersion: song.</li>
+<li><strong>D28 (Wed)</strong> · Focus: today/tomorrow + days. New: vocab 155–167. Drill: T2 — "ma ata ose be-yom sheni?" self-Q&amp;A. Review: Anki. Immersion: Kupa clip #2 pass 2.</li>
+<li><strong>D29 (Thu)</strong> · <strong>TUTOR #4.</strong> Agenda: describe your week day by day; schedule a fake meeting with the tutor. Review: Anki.</li>
+<li><strong>D30 (Fri)</strong> · Focus: integration. New: vocab 168–172. Drill: T3 — narrate your entire day in present tense, 2 min. Review: week Anki. <strong>Checkpoint: record the daily-schedule monologue.</strong></li>
+</ul>
+<h3>Week 6 — City &amp; movement</h3>
+<ul>
+<li><strong>D31 (Sun)</strong> · Focus: places. New: vocab 173–181. Drill: T1 — "ani nosea la-avoda ba-otobus." Review: Anki. Immersion: kids' geography clip / Kupa #3 pass 1.</li>
+<li><strong>D32 (Mon)</strong> · <strong>TUTOR #5.</strong> Agenda: describe your neighborhood; ask tutor about theirs. Review: Anki.</li>
+<li><strong>D33 (Tue)</strong> · Focus: directions. New: vocab 182–188. Drill: T2 — direct an imaginary lost tourist, out loud, gesturing. Review: Anki. Immersion: song.</li>
+<li><strong>D34 (Wed)</strong> · Focus: holekh/ba/nosea + le'an/me'eifo. New: vocab 189–202. Drill: T1 — "le'an ata holekh? ani holekh la-yam." + im inflected, 1st/2nd sg only: iti/itkha/itakh — "ata ba iti?" (05→prepositions). Review: Anki. Immersion: Kupa #3 pass 2.</li>
+<li><strong>D35 (Thu)</strong> · <strong>TUTOR #6.</strong> Agenda: play "eifo ze?" — tutor names a place in their city, you ask questions to locate it. Review: Anki.</li>
+<li><strong>D36 (Fri)</strong> · Focus: integration. Drill: T3 — 3-min recorded monologue: "ha-ir sheli ve-ha-yom sheli." Review: week Anki. <strong>Checkpoint: send the 3-min recording.</strong></li>
+</ul>
+<h3>Week 7 — Feelings &amp; opinions (the gauntlet's secret weapon)</h3>
+<ul>
+<li><strong>D37 (Sun)</strong> · Focus: feelings. New: vocab 203–209 + margish. Drill: T1 — "eikh ata margish? ani ayef ki…". Review: Anki. Immersion: Kupa #4 pass 1.</li>
+<li><strong>D38 (Mon)</strong> · <strong>TUTOR #7.</strong> Agenda: emotions interview — 10 "eikh ata margish when X" questions each way. Review: Anki.</li>
+<li><strong>D39 (Tue)</strong> · Focus: quality adjectives + agreement under pressure. New: vocab 210–221. Drill: T1 — noun+adj gender snap drill (20 pairs, 60 seconds). + et inflected, 1st/2nd sg only: oti/otkha/otakh — "at mevina oti?" (05→prepositions; Day 41's survival question). Review: Anki. Immersion: song.</li>
+<li><strong>D40 (Wed)</strong> · Focus: reactions &amp; color. New: vocab 222–232. Drill: T2 — react to 10 statements (madhim! muzar! khaval?—not in list, use nora!). Review: Anki. Immersion: Kupa #4 pass 2.</li>
+<li><strong>D41 (Thu)</strong> · <strong>TUTOR #8.</strong> Agenda: 15 consecutive minutes, ZERO English — repair kit only. This is the phase gate. Review: Anki.</li>
+<li><strong>D42 (Fri)</strong> · Focus: integration. Drill: T3 — 2-min "ma ani ohev ve-lama" (what I like and why). Review: week Anki + all breakdown lists. <strong>Checkpoint: did D41 hit 15 min no-English? If not, repeat with tutor before advancing.</strong></li>
+</ul>
+<hr />
+<h2>PHASE 3 — VOLUME (Weeks 8–10) · Tutor 3×/week (suggested: Sun, Tue, Thu)</h2>
+<p>Immersion upgrades: native TV with Hebrew subs, 3-pass method, 15 min/day cap. New-word cap stays 8/day. Anki debt is paid FIRST every day.</p>
+<h3>Week 8 — Routine &amp; the wider world</h3>
+<ul>
+<li><strong>D43 (Sun)</strong> · <strong>TUTOR #9.</strong> Agenda: your morning routine, using new verbs pre-learned this morning: vocab 233–242. Review: Anki.</li>
+<li><strong>D44 (Mon)</strong> · Focus: routine verbs solid. Drill: T1 — full-day narration with kam/mitkaleakh/khozer/gomer. Review: Anki. Immersion: sitcom episode, first 10 min (pass 1).</li>
+<li><strong>D45 (Tue)</strong> · <strong>TUTOR #10.</strong> Agenda: weather + seasons small talk (vocab 243–250 learned this morning); then free chat. Review: Anki.</li>
+<li><strong>D46 (Wed)</strong> · Focus: tech &amp; media words. New: vocab 251–262. Drill: T2 — "ma ata ose ba-telefon?" self-interview. Review: Anki. Immersion: same 10 min, pass 2 (Hebrew subs).</li>
+<li><strong>D47 (Thu)</strong> · <strong>TUTOR #11.</strong> Agenda: <strong>first 30-minute session.</strong> Topic menu: routine, weather, media habits. Review: Anki.</li>
+<li><strong>D48 (Fri)</strong> · Focus: integration. Drill: T3 — 3-min monologue "ha-shavua sheli." Review: week Anki. <strong>Checkpoint: tutor confirms (ask them!): were you comprehensible the whole 30 min?</strong></li>
+</ul>
+<h3>Week 9 — Glue &amp; opinions</h3>
+<ul>
+<li><strong>D49 (Sun)</strong> · <strong>TUTOR #12.</strong> Agenda: learn to disagree politely — "ani khoshev she-…", "ulai, aval…". Pre-learn vocab 263–270. Review: Anki.</li>
+<li><strong>D50 (Mon)</strong> · Focus: filler &amp; flow. New: vocab 271–280. Drill: T4 — re-record D48's monologue, inserting az/ke'ilu/be'etzem naturally. + al inflected, 1st/2nd sg only: alai/alekha/alayikh — "ma ata khoshev alai?" (05→prepositions). Review: Anki. Immersion: sitcom, next 10 min ×2 passes.</li>
+<li><strong>D51 (Tue)</strong> · <strong>TUTOR #13.</strong> Agenda: comparison game — yoter/pakhot/hakhi (kafe o te? kayitz o khoref? lama?). Review: Anki.</li>
+<li><strong>D52 (Wed)</strong> · Focus: something/someone/nothing. New: vocab 281–292. Drill: T1 — "yesh mashehu she-…" patterns. Review: Anki. Immersion: podcast in slow Hebrew (<a href="#sec-08">08</a>→Phase 3), 10 min.</li>
+<li><strong>D53 (Thu)</strong> · <strong>TUTOR #14.</strong> Agenda: 2-minute opinion speech (topic given cold by tutor from a known list), then Q&amp;A on it. Review: Anki.</li>
+<li><strong>D54 (Fri)</strong> · Focus: integration. Drill: T3 — record the 2-min opinion piece, polished. Review: week Anki. <strong>Checkpoint: send it.</strong></li>
+</ul>
+<h3>Week 10 — Hobbies + MOCK GAUNTLET #1</h3>
+<ul>
+<li><strong>D55 (Sun)</strong> · <strong>TUTOR #15.</strong> Agenda: hobbies exchange (pre-learn vocab 293–305). Review: Anki.</li>
+<li><strong>D56 (Mon)</strong> · Focus: free-time lexicon. New: vocab 306–320. Drill: T2 — plan a fake weekend aloud, invite an imaginary friend. Review: Anki. Immersion: sitcom 10 min ×2.</li>
+<li><strong>D57 (Tue)</strong> · <strong>TUTOR #16.</strong> Agenda: mock-prep — run the gauntlet's first 5 minutes (intro + work) twice. Review: Anki.</li>
+<li><strong>D58 (Wed)</strong> · Focus: patch day. Drill: rebuild the 5 weakest patterns from your breakdown log (T1 format, 10 reps each). Review: Anki double session. Immersion: light — music only.</li>
+<li><strong>D59 (Thu)</strong> · <strong>MOCK GAUNTLET #1</strong> (8 min, format in <a href="#sec-09">file 09</a>). Review: none — the mock is the session. Debrief per <a href="#sec-09">file 09</a>.</li>
+<li><strong>D60 (Fri)</strong> · Focus: mock post-mortem. Drill: turn the mock's 5 worst moments into T1 drills. Review: week Anki. <strong>Checkpoint: score ≥10/20 to advance clean; below → add a 4th tutor session next week.</strong></li>
+</ul>
+<hr />
+<h2>PHASE 4 — GAUNTLET PREP (Weeks 11–13) · Tutor 3×/week, one session = mock or mock-segment</h2>
+<h3>Week 11 — Storytelling &amp; your personal lexicon</h3>
+<ul>
+<li><strong>D61 (Sun)</strong> · <strong>TUTOR #17.</strong> Agenda: storytelling scaffolds — kodem kol / akhar kakh / basof / pit'om (pre-learn vocab 321–335). Tell a 2-min story with them. Review: Anki.</li>
+<li><strong>D62 (Mon)</strong> · Focus: <strong>personal lexicon build</strong> (vocab 386–400): draft your 15 words, verify via <a href="https://www.pealim.com" target="_blank" rel="noopener">Pealim</a>/<a href="https://www.morfix.co.il" target="_blank" rel="noopener">Morfix</a>, WRITE the Anki cards. Drill: T3 — "ma ani ose ba-avoda," v1. Review: Anki. Immersion: interview clip (<a href="#sec-08">08</a>→Phase 4) 10 min.</li>
+<li><strong>D63 (Tue)</strong> · <strong>TUTOR #18.</strong> Agenda: personal lexicon live check — explain your work; tutor corrects and re-explains it back; you confirm. Review: Anki.</li>
+<li><strong>D64 (Wed)</strong> · Focus: question mastery. New: vocab 336–348. Drill: T2 — ask 20 questions in 3 min at a photo of a stranger. Review: Anki. Immersion: interview clip pass 2.</li>
+<li><strong>D65 (Thu)</strong> · <strong>MOCK GAUNTLET #2</strong> (12 min, includes surprise topic — <a href="#sec-09">file 09</a>). Review: none.</li>
+<li><strong>D66 (Fri)</strong> · Focus: post-mortem. Drill: worst 5 moments → T1 drills ×10. Review: week Anki. <strong>Checkpoint: ≥12/20.</strong></li>
+</ul>
+<h3>Week 12 — Full-length conversation fitness</h3>
+<ul>
+<li><strong>D67 (Sun)</strong> · <strong>TUTOR #19.</strong> Agenda: 15 straight minutes, tutor plays a chatty stranger (not a teacher — instruct them: no slowing down unless you ASK in Hebrew). Pre-learn vocab 349–357. Review: Anki.</li>
+<li><strong>D68 (Mon)</strong> · Focus: work-talk polish. New: vocab 358–368. Drill: T3 — "ha-avoda sheli" monologue v2 — 3 min, with glue words. Review: Anki. Immersion: reality-TV clip (<a href="#sec-08">08</a>→Phase 4).</li>
+<li><strong>D69 (Tue)</strong> · <strong>TUTOR #20.</strong> Agenda: surprise-topic gym — tutor throws 4 random topics, 2 min each, no prep. Review: Anki.</li>
+<li><strong>D70 (Wed)</strong> · Focus: last new words. New: vocab 369–385 (repair phrases now automatic — test yourself cold). Drill: T4 — shadow 2 min of native audio. Review: Anki. Immersion: radio 10 min.</li>
+<li><strong>D71 (Thu)</strong> · <strong>MOCK GAUNTLET #3 — full dress rehearsal</strong> (15 min, unfamiliar native speaker, recorded — <a href="#sec-09">file 09</a>). Review: none.</li>
+<li><strong>D72 (Fri)</strong> · Focus: post-mortem with the recording. Drill: transcribe (translit ok) your 3 worst exchanges; script better versions; drill ×10. Review: week Anki. <strong>Checkpoint: ≥14/20 = on track. Below 12 → consider moving gauntlet 1 week (allowed once; stakes stay).</strong></li>
+</ul>
+<h3>Week 13 — Taper &amp; fire</h3>
+<ul>
+<li><strong>D73 (Sun)</strong> · <strong>TUTOR #21.</strong> Agenda: drill ONLY the Mock-3 fix list, conversationally. Review: Anki. Immersion: light.</li>
+<li><strong>D74 (Mon)</strong> · Focus: fluency laps. Drill: T3 — your four core monologues (intro / work / city+routine / opinions) back to back, timed, recorded. Review: Anki. Immersion: music.</li>
+<li><strong>D75 (Tue)</strong> · <strong>TUTOR #22.</strong> Agenda: relaxed conversation, no corrections unless comprehension breaks — build confidence. Review: Anki.</li>
+<li><strong>D76 (Wed)</strong> · Focus: light patch. Drill: 10-min repair-kit cold test + weakest 3 patterns. Review: Anki (mature cards only — no new). Immersion: watch your Mock-3 recording once; note improvements, not flaws.</li>
+<li><strong>D77 (Thu)</strong> · Focus: rest &amp; visualization. Drill: one gentle lap of the intro monologue. Review: 10 min Anki max. Immersion: your favorite Israeli song. Early night.</li>
+<li><strong>D78 (Fri)</strong> · Buffer / holiday-absorption day. If unused: 20-min light review before sundown, then stop. </li>
+<li><strong>DAY 90 (Sun) — THE GAUNTLET.</strong> <a href="#sec-09">File 09</a>. Afterwards: post the video per the stakes plan, then eat something ta'im.</li>
+</ul>
+<p><strong>Buffer note:</strong> if holidays consumed &gt;2 study days, Week 13 compresses (D74/D76 are droppable); if &gt;4, slide the gauntlet one week — the stakes plan's date-change penalty applies only to slides NOT caused by holidays.</p></section>
+<section class="doc" id="sec-04"><div class="secbar"><span class="chip">04</span><a class="top" href="#toc">↑ Contents</a></div><h1>The Core 400</h1>
+<p>Ranked and week-tagged. Rank within a week ≈ priority order; the week tag is the schedule. Gender: (m)/(f) for nouns; adjectives and verbs are listed in masculine singular (see <a href="#sec-05">file 05</a> for the other 3 forms; adjectives follow the same pattern: tov / tova / tovim / tovot).</p>
+<p><strong>Honesty flag:</strong> ranking reflects spoken-Israeli-Hebrew frequency judgment, cross-checked against common frequency lists — approximate, not corpus-exact. The week tags are what matter.</p>
+<p>Legend: n=noun, v=verb, adj=adjective, adv=adverb, prep=preposition, pron=pronoun, q=question word, phr=phrase, conj=connector.</p>
+<h2>Week 1 — Survival &amp; Pronouns (1–33)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Hebrew</th>
+<th>Translit</th>
+<th>English</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>שלום</td>
+<td>shalom</td>
+<td>hello / peace</td>
+<td>phr</td>
+</tr>
+<tr>
+<td>2</td>
+<td>כן</td>
+<td>ken</td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3</td>
+<td>לא</td>
+<td>lo</td>
+<td>no / not</td>
+<td>—</td>
+</tr>
+<tr>
+<td>4</td>
+<td>תודה</td>
+<td>toda</td>
+<td>thanks (toda raba = thanks a lot)</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>בבקשה</td>
+<td>bevakasha</td>
+<td>please / you're welcome / here you go</td>
+<td>phr</td>
+</tr>
+<tr>
+<td>6</td>
+<td>סליחה</td>
+<td>slikha</td>
+<td>sorry / excuse me</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>אני</td>
+<td>ani</td>
+<td>I</td>
+<td>pron</td>
+</tr>
+<tr>
+<td>8</td>
+<td>אתה</td>
+<td>ata</td>
+<td>you (m.sg)</td>
+<td>pron</td>
+</tr>
+<tr>
+<td>9</td>
+<td>את</td>
+<td>at</td>
+<td>you (f.sg)</td>
+<td>pron</td>
+</tr>
+<tr>
+<td>10</td>
+<td>הוא</td>
+<td>hu</td>
+<td>he / it (m)</td>
+<td>pron</td>
+</tr>
+<tr>
+<td>11</td>
+<td>היא</td>
+<td>hi</td>
+<td>she / it (f)</td>
+<td>pron</td>
+</tr>
+<tr>
+<td>12</td>
+<td>אנחנו</td>
+<td>a<strong>NAKH</strong>nu</td>
+<td>we</td>
+<td>pron</td>
+</tr>
+<tr>
+<td>13</td>
+<td>אתם</td>
+<td>atem</td>
+<td>you (pl — spoken default)</td>
+<td>pron</td>
+</tr>
+<tr>
+<td>14</td>
+<td>הם</td>
+<td>hem</td>
+<td>they (m/mixed)</td>
+<td>pron</td>
+</tr>
+<tr>
+<td>15</td>
+<td>הן</td>
+<td>hen</td>
+<td>they (f)</td>
+<td>pron</td>
+</tr>
+<tr>
+<td>16</td>
+<td>זה</td>
+<td>ze</td>
+<td>this / it (m)</td>
+<td>pron</td>
+</tr>
+<tr>
+<td>17</td>
+<td>זאת</td>
+<td>zot</td>
+<td>this (f)</td>
+<td>pron</td>
+</tr>
+<tr>
+<td>18</td>
+<td>מה</td>
+<td>ma</td>
+<td>what</td>
+<td>q</td>
+</tr>
+<tr>
+<td>19</td>
+<td>מי</td>
+<td>mi</td>
+<td>who</td>
+<td>q</td>
+</tr>
+<tr>
+<td>20</td>
+<td>איפה</td>
+<td><strong>EI</strong>fo</td>
+<td>where</td>
+<td>q</td>
+</tr>
+<tr>
+<td>21</td>
+<td>טוב</td>
+<td>tov</td>
+<td>good</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>22</td>
+<td>בסדר</td>
+<td>be<strong>SE</strong>der</td>
+<td>okay / fine</td>
+<td>phr</td>
+</tr>
+<tr>
+<td>23</td>
+<td>סבבה</td>
+<td>sa<strong>BA</strong>ba</td>
+<td>cool / great (slang)</td>
+<td>phr</td>
+</tr>
+<tr>
+<td>24</td>
+<td>רגע</td>
+<td><strong>RE</strong>ga</td>
+<td>one moment / hold on</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>25</td>
+<td>גם</td>
+<td>gam</td>
+<td>also / too</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>26</td>
+<td>ו-</td>
+<td>ve-</td>
+<td>and</td>
+<td>conj</td>
+</tr>
+<tr>
+<td>27</td>
+<td>עוד פעם</td>
+<td>od <strong>PA</strong>'am</td>
+<td>again / one more time</td>
+<td>phr</td>
+</tr>
+<tr>
+<td>28</td>
+<td>לאט</td>
+<td>le'at</td>
+<td>slowly (le'at le'at = take it easy)</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>29</td>
+<td>לא הבנתי</td>
+<td>lo he<strong>VAN</strong>ti</td>
+<td>I didn't understand (frozen chunk)</td>
+<td>phr</td>
+</tr>
+<tr>
+<td>30</td>
+<td>נעים מאוד</td>
+<td>na'im me'od</td>
+<td>nice to meet you</td>
+<td>phr</td>
+</tr>
+<tr>
+<td>31</td>
+<td>מה נשמע</td>
+<td>ma nishma</td>
+<td>how's it going?</td>
+<td>phr</td>
+</tr>
+<tr>
+<td>32</td>
+<td>יאללה</td>
+<td><strong>YAL</strong>la</td>
+<td>come on / let's go / OK bye (slang)</td>
+<td>phr</td>
+</tr>
+<tr>
+<td>33</td>
+<td>ביי</td>
+<td>bai</td>
+<td>bye</td>
+<td>phr</td>
+</tr>
+</tbody>
+</table>
+<h2>Week 2 — Identity, Family, Possession (34–68)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Hebrew</th>
+<th>Translit</th>
+<th>English</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>34</td>
+<td>שם</td>
+<td>shem</td>
+<td>name</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>35</td>
+<td>קוראים לי</td>
+<td>kor'im li</td>
+<td>my name is… (lit. "they call me")</td>
+<td>phr</td>
+</tr>
+<tr>
+<td>36</td>
+<td>משפחה</td>
+<td>mishpakha</td>
+<td>family</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>37</td>
+<td>אמא</td>
+<td><strong>I</strong>ma</td>
+<td>mom</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>38</td>
+<td>אבא</td>
+<td><strong>A</strong>ba</td>
+<td>dad</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>39</td>
+<td>בן</td>
+<td>ben</td>
+<td>son / boy (ben kama ata? = how old are you?)</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>40</td>
+<td>בת</td>
+<td>bat</td>
+<td>daughter / girl</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>41</td>
+<td>ילד</td>
+<td><strong>YE</strong>led</td>
+<td>child (m)</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>42</td>
+<td>ילדה</td>
+<td>yalda</td>
+<td>child (f)</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>43</td>
+<td>איש</td>
+<td>ish</td>
+<td>man</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>44</td>
+<td>אישה</td>
+<td>isha</td>
+<td>woman / wife</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>45</td>
+<td>חבר</td>
+<td>khaver</td>
+<td>friend (m) / boyfriend</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>46</td>
+<td>חברה</td>
+<td>khavera</td>
+<td>friend (f) / girlfriend</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>47</td>
+<td>אח</td>
+<td>akh</td>
+<td>brother</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>48</td>
+<td>אחות</td>
+<td>akhot</td>
+<td>sister</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>49</td>
+<td>בעל</td>
+<td><strong>BA</strong>'al</td>
+<td>husband</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>50</td>
+<td>של</td>
+<td>shel</td>
+<td>of / belonging to (sheli = my/mine)</td>
+<td>prep</td>
+</tr>
+<tr>
+<td>51</td>
+<td>יש</td>
+<td>yesh</td>
+<td>there is / (yesh li = I have)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>52</td>
+<td>אין</td>
+<td>ein</td>
+<td>there isn't / (ein li = I don't have)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>53</td>
+<td>ל-</td>
+<td>le-</td>
+<td>to / for (li = to me)</td>
+<td>prep</td>
+</tr>
+<tr>
+<td>54</td>
+<td>מ-</td>
+<td>mi-/me-</td>
+<td>from</td>
+<td>prep</td>
+</tr>
+<tr>
+<td>55</td>
+<td>ב-</td>
+<td>be-</td>
+<td>in / at</td>
+<td>prep</td>
+</tr>
+<tr>
+<td>56</td>
+<td>גדול</td>
+<td>gadol</td>
+<td>big</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>57</td>
+<td>קטן</td>
+<td>katan</td>
+<td>small</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>58</td>
+<td>יפה</td>
+<td>yafe</td>
+<td>pretty / nice</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>59</td>
+<td>נחמד</td>
+<td>nekhmad</td>
+<td>nice (person)</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>60</td>
+<td>חדש</td>
+<td>khadash</td>
+<td>new</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>61</td>
+<td>איך</td>
+<td>eikh</td>
+<td>how</td>
+<td>q</td>
+</tr>
+<tr>
+<td>62</td>
+<td>למה</td>
+<td><strong>LA</strong>ma</td>
+<td>why</td>
+<td>q</td>
+</tr>
+<tr>
+<td>63</td>
+<td>מתי</td>
+<td>matai</td>
+<td>when</td>
+<td>q</td>
+</tr>
+<tr>
+<td>64</td>
+<td>כמה</td>
+<td><strong>KA</strong>ma</td>
+<td>how much / how many</td>
+<td>q</td>
+</tr>
+<tr>
+<td>65</td>
+<td>עברית</td>
+<td>ivrit</td>
+<td>Hebrew</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>66</td>
+<td>אנגלית</td>
+<td>anglit</td>
+<td>English</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>67</td>
+<td>ישראל</td>
+<td>yisra'el</td>
+<td>Israel</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>68</td>
+<td>ארצות הברית</td>
+<td>artzot ha-brit</td>
+<td>the USA (or just "amerika")</td>
+<td>n(f)</td>
+</tr>
+</tbody>
+</table>
+<h2>Week 3 — First Verbs, Work &amp; Place (69–104)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Hebrew</th>
+<th>Translit</th>
+<th>English</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>69</td>
+<td>רוצה</td>
+<td>rotze</td>
+<td>want</td>
+<td>v</td>
+</tr>
+<tr>
+<td>70</td>
+<td>אוהב</td>
+<td>ohev</td>
+<td>like / love</td>
+<td>v</td>
+</tr>
+<tr>
+<td>71</td>
+<td>גר</td>
+<td>gar</td>
+<td>live (reside)</td>
+<td>v</td>
+</tr>
+<tr>
+<td>72</td>
+<td>עובד</td>
+<td>oved</td>
+<td>work</td>
+<td>v</td>
+</tr>
+<tr>
+<td>73</td>
+<td>לומד</td>
+<td>lomed</td>
+<td>learn / study</td>
+<td>v</td>
+</tr>
+<tr>
+<td>74</td>
+<td>מדבר</td>
+<td>medaber</td>
+<td>speak</td>
+<td>v</td>
+</tr>
+<tr>
+<td>75</td>
+<td>מבין</td>
+<td>mevin</td>
+<td>understand</td>
+<td>v</td>
+</tr>
+<tr>
+<td>76</td>
+<td>יודע</td>
+<td>yo<strong>DE</strong>a</td>
+<td>know (facts)</td>
+<td>v</td>
+</tr>
+<tr>
+<td>77</td>
+<td>צריך</td>
+<td>tzarikh</td>
+<td>need</td>
+<td>v</td>
+</tr>
+<tr>
+<td>78</td>
+<td>יכול</td>
+<td>yakhol</td>
+<td>can / be able</td>
+<td>v</td>
+</tr>
+<tr>
+<td>79</td>
+<td>עבודה</td>
+<td>avoda</td>
+<td>work / job</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>80</td>
+<td>בית</td>
+<td><strong>BA</strong>yit</td>
+<td>house / home (ha-<strong>BAI</strong>ta = homeward)</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>81</td>
+<td>דירה</td>
+<td>dira</td>
+<td>apartment</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>82</td>
+<td>עיר</td>
+<td>ir</td>
+<td>city</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>83</td>
+<td>משרד</td>
+<td>misrad</td>
+<td>office</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>84</td>
+<td>בית ספר</td>
+<td>beit <strong>SE</strong>fer</td>
+<td>school</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>85</td>
+<td>אוניברסיטה</td>
+<td>uni<strong>VER</strong>sita</td>
+<td>university</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>86</td>
+<td>סטודנט</td>
+<td>stu<strong>DENT</strong></td>
+<td>student (f: studentit)</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>87</td>
+<td>מורה</td>
+<td>more</td>
+<td>teacher (f: mora)</td>
+<td>n(m/f)</td>
+</tr>
+<tr>
+<td>88</td>
+<td>רופא</td>
+<td>rofe</td>
+<td>doctor (f: rofa)</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>89</td>
+<td>מקום</td>
+<td>makom</td>
+<td>place</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>90</td>
+<td>פה</td>
+<td>po</td>
+<td>here (also: kan)</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>91</td>
+<td>שם</td>
+<td>sham</td>
+<td>there</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>92</td>
+<td>אבל</td>
+<td>aval</td>
+<td>but</td>
+<td>conj</td>
+</tr>
+<tr>
+<td>93</td>
+<td>או</td>
+<td>o</td>
+<td>or</td>
+<td>conj</td>
+</tr>
+<tr>
+<td>94</td>
+<td>כי</td>
+<td>ki</td>
+<td>because</td>
+<td>conj</td>
+</tr>
+<tr>
+<td>95</td>
+<td>עם</td>
+<td>im</td>
+<td>with</td>
+<td>prep</td>
+</tr>
+<tr>
+<td>96</td>
+<td>על</td>
+<td>al</td>
+<td>on / about</td>
+<td>prep</td>
+</tr>
+<tr>
+<td>97</td>
+<td>את</td>
+<td>et</td>
+<td>(object marker before definite nouns)</td>
+<td>prep</td>
+</tr>
+<tr>
+<td>98</td>
+<td>הרבה</td>
+<td>harbe</td>
+<td>a lot / many</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>99</td>
+<td>קצת</td>
+<td>ktzat</td>
+<td>a little</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>100</td>
+<td>מאוד</td>
+<td>me'od</td>
+<td>very</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>101</td>
+<td>כל</td>
+<td>kol</td>
+<td>every / all (kol yom = every day)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>102</td>
+<td>יום</td>
+<td>yom</td>
+<td>day</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>103</td>
+<td>באמת</td>
+<td>be'emet</td>
+<td>really? / truly</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>104</td>
+<td>דבר</td>
+<td>davar</td>
+<td>thing</td>
+<td>n(m)</td>
+</tr>
+</tbody>
+</table>
+<h2>Week 4 — Food, Wants &amp; "efshar" (105–137)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Hebrew</th>
+<th>Translit</th>
+<th>English</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>105</td>
+<td>אוכל</td>
+<td><strong>O</strong>khel</td>
+<td>food</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>106</td>
+<td>אוכל</td>
+<td>okhel</td>
+<td>eat</td>
+<td>v</td>
+</tr>
+<tr>
+<td>107</td>
+<td>שותה</td>
+<td>shote</td>
+<td>drink</td>
+<td>v</td>
+</tr>
+<tr>
+<td>108</td>
+<td>עושה</td>
+<td>ose</td>
+<td>do / make</td>
+<td>v</td>
+</tr>
+<tr>
+<td>109</td>
+<td>מים</td>
+<td><strong>MA</strong>yim</td>
+<td>water</td>
+<td>n(m.pl)</td>
+</tr>
+<tr>
+<td>110</td>
+<td>קפה</td>
+<td>kafe</td>
+<td>coffee</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>111</td>
+<td>תה</td>
+<td>te</td>
+<td>tea</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>112</td>
+<td>חלב</td>
+<td>khalav</td>
+<td>milk</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>113</td>
+<td>לחם</td>
+<td><strong>LE</strong>khem</td>
+<td>bread</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>114</td>
+<td>בשר</td>
+<td>basar</td>
+<td>meat</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>115</td>
+<td>עוף</td>
+<td>of</td>
+<td>chicken</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>116</td>
+<td>דג</td>
+<td>dag</td>
+<td>fish</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>117</td>
+<td>ירקות</td>
+<td>yerakot</td>
+<td>vegetables</td>
+<td>n(m.pl)</td>
+</tr>
+<tr>
+<td>118</td>
+<td>פירות</td>
+<td>perot</td>
+<td>fruit</td>
+<td>n(m.pl)</td>
+</tr>
+<tr>
+<td>119</td>
+<td>סלט</td>
+<td>salat</td>
+<td>salad</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>120</td>
+<td>מיץ</td>
+<td>mitz</td>
+<td>juice</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>121</td>
+<td>בירה</td>
+<td><strong>BI</strong>ra</td>
+<td>beer</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>122</td>
+<td>יין</td>
+<td><strong>YA</strong>yin</td>
+<td>wine</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>123</td>
+<td>עוגה</td>
+<td>uga</td>
+<td>cake</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>124</td>
+<td>גלידה</td>
+<td><strong>GLI</strong>da</td>
+<td>ice cream</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>125</td>
+<td>טעים</td>
+<td>ta'im</td>
+<td>tasty</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>126</td>
+<td>רעב</td>
+<td>ra'ev</td>
+<td>hungry</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>127</td>
+<td>צמא</td>
+<td>tzame</td>
+<td>thirsty</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>128</td>
+<td>מסעדה</td>
+<td>mis'ada</td>
+<td>restaurant</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>129</td>
+<td>חשבון</td>
+<td>kheshbon</td>
+<td>bill / check</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>130</td>
+<td>אפשר</td>
+<td>efshar</td>
+<td>possible / "may I…?" / "can I get…?"</td>
+<td>phr</td>
+</tr>
+<tr>
+<td>131</td>
+<td>עוד</td>
+<td>od</td>
+<td>more / another (od kafe = more coffee)</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>132</td>
+<td>בלי</td>
+<td>bli</td>
+<td>without</td>
+<td>prep</td>
+</tr>
+<tr>
+<td>133</td>
+<td>ארוחת בוקר</td>
+<td>arukhat <strong>BO</strong>ker</td>
+<td>breakfast</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>134</td>
+<td>צהריים</td>
+<td>tzohorayim</td>
+<td>noon (arukhat tz. = lunch)</td>
+<td>n(m.pl)</td>
+</tr>
+<tr>
+<td>135</td>
+<td>ערב</td>
+<td><strong>E</strong>rev</td>
+<td>evening (arukhat e. = dinner)</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>136</td>
+<td>בוקר</td>
+<td><strong>BO</strong>ker</td>
+<td>morning (boker tov!)</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>137</td>
+<td>לילה</td>
+<td><strong>LAI</strong>la</td>
+<td>night (laila tov!)</td>
+<td>n(m)</td>
+</tr>
+</tbody>
+</table>
+<h2>Week 5 — Numbers &amp; Time (138–172)</h2>
+<p>Numbers below are the feminine forms — the default for counting and telling time.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Hebrew</th>
+<th>Translit</th>
+<th>English</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>138</td>
+<td>אחת</td>
+<td>akhat</td>
+<td>one</td>
+<td>num</td>
+</tr>
+<tr>
+<td>139</td>
+<td>שתיים</td>
+<td><strong>SHTA</strong>yim</td>
+<td>two (shtei before a noun)</td>
+<td>num</td>
+</tr>
+<tr>
+<td>140</td>
+<td>שלוש</td>
+<td>shalosh</td>
+<td>three</td>
+<td>num</td>
+</tr>
+<tr>
+<td>141</td>
+<td>ארבע</td>
+<td><strong>AR</strong>ba</td>
+<td>four</td>
+<td>num</td>
+</tr>
+<tr>
+<td>142</td>
+<td>חמש</td>
+<td>khamesh</td>
+<td>five</td>
+<td>num</td>
+</tr>
+<tr>
+<td>143</td>
+<td>שש</td>
+<td>shesh</td>
+<td>six</td>
+<td>num</td>
+</tr>
+<tr>
+<td>144</td>
+<td>שבע</td>
+<td><strong>SHE</strong>va</td>
+<td>seven</td>
+<td>num</td>
+</tr>
+<tr>
+<td>145</td>
+<td>שמונה</td>
+<td>shmone</td>
+<td>eight</td>
+<td>num</td>
+</tr>
+<tr>
+<td>146</td>
+<td>תשע</td>
+<td><strong>TE</strong>sha</td>
+<td>nine</td>
+<td>num</td>
+</tr>
+<tr>
+<td>147</td>
+<td>עשר</td>
+<td><strong>E</strong>ser</td>
+<td>ten</td>
+<td>num</td>
+</tr>
+<tr>
+<td>148</td>
+<td>עשרים</td>
+<td>esrim</td>
+<td>twenty</td>
+<td>num</td>
+</tr>
+<tr>
+<td>149</td>
+<td>שלושים</td>
+<td>shloshim</td>
+<td>thirty (40 arba'im, 50 khamishim…)</td>
+<td>num</td>
+</tr>
+<tr>
+<td>150</td>
+<td>מאה</td>
+<td>me'a</td>
+<td>hundred</td>
+<td>num</td>
+</tr>
+<tr>
+<td>151</td>
+<td>אלף</td>
+<td><strong>E</strong>lef</td>
+<td>thousand</td>
+<td>num</td>
+</tr>
+<tr>
+<td>152</td>
+<td>שעה</td>
+<td>sha'a</td>
+<td>hour (ma ha-sha'a? = what time is it?)</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>153</td>
+<td>דקה</td>
+<td>daka</td>
+<td>minute</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>154</td>
+<td>זמן</td>
+<td>zman</td>
+<td>time</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>155</td>
+<td>היום</td>
+<td>hayom</td>
+<td>today</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>156</td>
+<td>מחר</td>
+<td>makhar</td>
+<td>tomorrow</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>157</td>
+<td>אתמול</td>
+<td>etmol</td>
+<td>yesterday</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>158</td>
+<td>שבוע</td>
+<td>sha<strong>VU</strong>a</td>
+<td>week</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>159</td>
+<td>חודש</td>
+<td><strong>KHO</strong>desh</td>
+<td>month</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>160</td>
+<td>שנה</td>
+<td>shana</td>
+<td>year</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>161</td>
+<td>יום ראשון</td>
+<td>yom rishon</td>
+<td>Sunday</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>162</td>
+<td>יום שני</td>
+<td>yom sheni</td>
+<td>Monday</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>163</td>
+<td>יום שלישי</td>
+<td>yom shlishi</td>
+<td>Tuesday</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>164</td>
+<td>יום רביעי</td>
+<td>yom revi'i</td>
+<td>Wednesday</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>165</td>
+<td>יום חמישי</td>
+<td>yom khamishi</td>
+<td>Thursday</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>166</td>
+<td>יום שישי</td>
+<td>yom shishi</td>
+<td>Friday</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>167</td>
+<td>שבת</td>
+<td>shabat</td>
+<td>Saturday / Shabbat</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>168</td>
+<td>עכשיו</td>
+<td>akhshav</td>
+<td>now</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>169</td>
+<td>אחר כך</td>
+<td>akhar kakh</td>
+<td>later / afterwards</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>170</td>
+<td>כבר</td>
+<td>kvar</td>
+<td>already</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>171</td>
+<td>תמיד</td>
+<td>tamid</td>
+<td>always</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>172</td>
+<td>מוקדם / מאוחר</td>
+<td>mukdam / me'ukhar</td>
+<td>early / late</td>
+<td>adj</td>
+</tr>
+</tbody>
+</table>
+<h2>Week 6 — City, Directions, Movement (173–202)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Hebrew</th>
+<th>Translit</th>
+<th>English</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>173</td>
+<td>רחוב</td>
+<td>rekhov</td>
+<td>street</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>174</td>
+<td>חנות</td>
+<td>khanut</td>
+<td>shop / store</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>175</td>
+<td>סופר</td>
+<td><strong>SU</strong>per</td>
+<td>supermarket</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>176</td>
+<td>קניון</td>
+<td>kenyon</td>
+<td>mall</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>177</td>
+<td>בית קפה</td>
+<td>beit kafe</td>
+<td>café</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>178</td>
+<td>אוטובוס</td>
+<td><strong>O</strong>tobus</td>
+<td>bus</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>179</td>
+<td>מונית</td>
+<td>monit</td>
+<td>taxi</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>180</td>
+<td>רכבת</td>
+<td>ra<strong>KE</strong>vet</td>
+<td>train</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>181</td>
+<td>מכונית</td>
+<td>mekhonit</td>
+<td>car (spoken: <strong>O</strong>to, m)</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>182</td>
+<td>ימינה</td>
+<td>ya<strong>MI</strong>na</td>
+<td>to the right</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>183</td>
+<td>שמאלה</td>
+<td><strong>SMO</strong>la</td>
+<td>to the left</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>184</td>
+<td>ישר</td>
+<td>yashar</td>
+<td>straight ahead</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>185</td>
+<td>קרוב</td>
+<td>karov</td>
+<td>near</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>186</td>
+<td>רחוק</td>
+<td>rakhok</td>
+<td>far</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>187</td>
+<td>ליד</td>
+<td>leyad</td>
+<td>next to</td>
+<td>prep</td>
+</tr>
+<tr>
+<td>188</td>
+<td>מול</td>
+<td>mul</td>
+<td>opposite / facing</td>
+<td>prep</td>
+</tr>
+<tr>
+<td>189</td>
+<td>הולך</td>
+<td>holekh</td>
+<td>go / walk</td>
+<td>v</td>
+</tr>
+<tr>
+<td>190</td>
+<td>בא</td>
+<td>ba</td>
+<td>come</td>
+<td>v</td>
+</tr>
+<tr>
+<td>191</td>
+<td>נוסע</td>
+<td>no<strong>SE</strong>a</td>
+<td>travel / go (by vehicle)</td>
+<td>v</td>
+</tr>
+<tr>
+<td>192</td>
+<td>שוק</td>
+<td>shuk</td>
+<td>market</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>193</td>
+<td>ים</td>
+<td>yam</td>
+<td>sea</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>194</td>
+<td>חוף</td>
+<td>khof</td>
+<td>beach</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>195</td>
+<td>גן</td>
+<td>gan</td>
+<td>park / garden</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>196</td>
+<td>ה-</td>
+<td>ha-</td>
+<td>the</td>
+<td>—</td>
+</tr>
+<tr>
+<td>197</td>
+<td>איזה</td>
+<td><strong>EI</strong>ze</td>
+<td>which (m) / what a…!</td>
+<td>q</td>
+</tr>
+<tr>
+<td>198</td>
+<td>איזו</td>
+<td><strong>EI</strong>zo</td>
+<td>which (f)</td>
+<td>q</td>
+</tr>
+<tr>
+<td>199</td>
+<td>לאן</td>
+<td>le'an</td>
+<td>to where</td>
+<td>q</td>
+</tr>
+<tr>
+<td>200</td>
+<td>מאיפה</td>
+<td>me'<strong>EI</strong>fo</td>
+<td>from where</td>
+<td>q</td>
+</tr>
+<tr>
+<td>201</td>
+<td>כאן</td>
+<td>kan</td>
+<td>here (= po)</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>202</td>
+<td>מרכז</td>
+<td>merkaz</td>
+<td>center (merkaz ha-ir = downtown)</td>
+<td>n(m)</td>
+</tr>
+</tbody>
+</table>
+<h2>Week 7 — Adjectives &amp; Feelings (203–232)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Hebrew</th>
+<th>Translit</th>
+<th>English</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>203</td>
+<td>שמח</td>
+<td>sa<strong>ME</strong>akh</td>
+<td>happy</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>204</td>
+<td>עצוב</td>
+<td>atzuv</td>
+<td>sad</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>205</td>
+<td>עייף</td>
+<td>ayef</td>
+<td>tired</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>206</td>
+<td>חולה</td>
+<td>khole</td>
+<td>sick</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>207</td>
+<td>מרגיש</td>
+<td>margish</td>
+<td>feel</td>
+<td>v</td>
+</tr>
+<tr>
+<td>208</td>
+<td>חם</td>
+<td>kham</td>
+<td>hot (kham li = I'm hot)</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>209</td>
+<td>קר</td>
+<td>kar</td>
+<td>cold (kar li = I'm cold)</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>210</td>
+<td>מעניין</td>
+<td>me'anyen</td>
+<td>interesting</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>211</td>
+<td>משעמם</td>
+<td>mesha'amem</td>
+<td>boring</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>212</td>
+<td>קשה</td>
+<td>kashe</td>
+<td>hard / difficult</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>213</td>
+<td>קל</td>
+<td>kal</td>
+<td>easy / light</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>214</td>
+<td>חשוב</td>
+<td>khashuv</td>
+<td>important</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>215</td>
+<td>נכון</td>
+<td>nakhon</td>
+<td>right / correct (nakhon? = right?)</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>216</td>
+<td>חזק</td>
+<td>khazak</td>
+<td>strong</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>217</td>
+<td>יקר</td>
+<td>yakar</td>
+<td>expensive / dear</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>218</td>
+<td>זול</td>
+<td>zol</td>
+<td>cheap</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>219</td>
+<td>צעיר</td>
+<td>tza'ir</td>
+<td>young</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>220</td>
+<td>זקן</td>
+<td>zaken</td>
+<td>old (person)</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>221</td>
+<td>ישן</td>
+<td>yashan</td>
+<td>old (thing)</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>222</td>
+<td>מוזר</td>
+<td>muzar</td>
+<td>weird / strange</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>223</td>
+<td>מצחיק</td>
+<td>matzkhik</td>
+<td>funny</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>224</td>
+<td>נפלא</td>
+<td>nifla</td>
+<td>wonderful</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>225</td>
+<td>נורא</td>
+<td>nora</td>
+<td>terrible / (adv.) awfully</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>226</td>
+<td>בעיה</td>
+<td>be'aya</td>
+<td>problem (ein be'aya = no problem)</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>227</td>
+<td>מזל</td>
+<td>mazal</td>
+<td>luck (mazal tov!)</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>228</td>
+<td>כיף</td>
+<td>kef</td>
+<td>fun (eize kef! = how fun!)</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>229</td>
+<td>רע</td>
+<td>ra</td>
+<td>bad</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>230</td>
+<td>עצבני</td>
+<td>atzbani</td>
+<td>annoyed / on edge</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>231</td>
+<td>חכם</td>
+<td>khakham</td>
+<td>smart</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>232</td>
+<td>בריא</td>
+<td>bari</td>
+<td>healthy</td>
+<td>adj</td>
+</tr>
+</tbody>
+</table>
+<h2>Week 8 — Daily Routine, Tech &amp; Weather (233–262)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Hebrew</th>
+<th>Translit</th>
+<th>English</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>233</td>
+<td>קם</td>
+<td>kam</td>
+<td>get up</td>
+<td>v</td>
+</tr>
+<tr>
+<td>234</td>
+<td>ישן</td>
+<td>yashen</td>
+<td>sleep</td>
+<td>v</td>
+</tr>
+<tr>
+<td>235</td>
+<td>מתקלח</td>
+<td>mitka<strong>LE</strong>akh</td>
+<td>shower</td>
+<td>v</td>
+</tr>
+<tr>
+<td>236</td>
+<td>חוזר</td>
+<td>khozer</td>
+<td>return / come back</td>
+<td>v</td>
+</tr>
+<tr>
+<td>237</td>
+<td>גומר</td>
+<td>gomer</td>
+<td>finish</td>
+<td>v</td>
+</tr>
+<tr>
+<td>238</td>
+<td>מתחיל</td>
+<td>matkhil</td>
+<td>start</td>
+<td>v</td>
+</tr>
+<tr>
+<td>239</td>
+<td>קונה</td>
+<td>kone</td>
+<td>buy</td>
+<td>v</td>
+</tr>
+<tr>
+<td>240</td>
+<td>משלם</td>
+<td>meshalem</td>
+<td>pay</td>
+<td>v</td>
+</tr>
+<tr>
+<td>241</td>
+<td>מתאמן</td>
+<td>mit'amen</td>
+<td>work out / exercise</td>
+<td>v</td>
+</tr>
+<tr>
+<td>242</td>
+<td>רץ</td>
+<td>ratz</td>
+<td>run</td>
+<td>v</td>
+</tr>
+<tr>
+<td>243</td>
+<td>מזג אוויר</td>
+<td><strong>ME</strong>zeg avir</td>
+<td>weather</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>244</td>
+<td>שמש</td>
+<td><strong>SHE</strong>mesh</td>
+<td>sun</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>245</td>
+<td>גשם</td>
+<td><strong>GE</strong>shem</td>
+<td>rain</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>246</td>
+<td>רוח</td>
+<td><strong>RU</strong>akh</td>
+<td>wind</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>247</td>
+<td>קיץ</td>
+<td><strong>KA</strong>yitz</td>
+<td>summer</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>248</td>
+<td>חורף</td>
+<td><strong>KHO</strong>ref</td>
+<td>winter</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>249</td>
+<td>אביב</td>
+<td>aviv</td>
+<td>spring</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>250</td>
+<td>סתיו</td>
+<td>stav</td>
+<td>autumn</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>251</td>
+<td>טלפון</td>
+<td><strong>TE</strong>lefon</td>
+<td>phone (pelefon = cellphone)</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>252</td>
+<td>מחשב</td>
+<td>makhshev</td>
+<td>computer</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>253</td>
+<td>אינטרנט</td>
+<td><strong>IN</strong>ternet</td>
+<td>internet</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>254</td>
+<td>סרט</td>
+<td><strong>SE</strong>ret</td>
+<td>movie</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>255</td>
+<td>שיר</td>
+<td>shir</td>
+<td>song</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>256</td>
+<td>ספר</td>
+<td><strong>SE</strong>fer</td>
+<td>book</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>257</td>
+<td>מוזיקה</td>
+<td><strong>MU</strong>zika</td>
+<td>music</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>258</td>
+<td>חדשות</td>
+<td>khadashot</td>
+<td>the news</td>
+<td>n(f.pl)</td>
+</tr>
+<tr>
+<td>259</td>
+<td>טלוויזיה</td>
+<td>tele<strong>VIZ</strong>ya</td>
+<td>TV</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>260</td>
+<td>משתמש</td>
+<td>mishtamesh (be-)</td>
+<td>use</td>
+<td>v</td>
+</tr>
+<tr>
+<td>261</td>
+<td>שולח</td>
+<td>sho<strong>LE</strong>akh</td>
+<td>send</td>
+<td>v</td>
+</tr>
+<tr>
+<td>262</td>
+<td>מקבל</td>
+<td>mekabel</td>
+<td>get / receive</td>
+<td>v</td>
+</tr>
+</tbody>
+</table>
+<h2>Week 9 — Conversation Glue &amp; Opinions (263–292)</h2>
+<p>This week is what makes you sound human instead of like a phrasebook.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Hebrew</th>
+<th>Translit</th>
+<th>English</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>263</td>
+<td>חושב</td>
+<td>khoshev</td>
+<td>think (ani khoshev she- = I think that…)</td>
+<td>v</td>
+</tr>
+<tr>
+<td>264</td>
+<td>כאילו</td>
+<td>ke'<strong>I</strong>lu</td>
+<td>like / as if (THE filler word)</td>
+<td>conj</td>
+</tr>
+<tr>
+<td>265</td>
+<td>סתם</td>
+<td>stam</td>
+<td>just / no reason / kidding</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>266</td>
+<td>אז</td>
+<td>az</td>
+<td>so / then</td>
+<td>conj</td>
+</tr>
+<tr>
+<td>267</td>
+<td>ככה</td>
+<td><strong>KA</strong>kha</td>
+<td>like this / so-so</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>268</td>
+<td>אולי</td>
+<td>ulai</td>
+<td>maybe</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>269</td>
+<td>בטח</td>
+<td><strong>BE</strong>takh</td>
+<td>sure / of course</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>270</td>
+<td>ברור</td>
+<td>barur</td>
+<td>obviously / clear</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>271</td>
+<td>בעצם</td>
+<td>be'<strong>E</strong>tzem</td>
+<td>actually</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>272</td>
+<td>לגמרי</td>
+<td>legamrei</td>
+<td>totally</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>273</td>
+<td>ממש</td>
+<td>mamash</td>
+<td>really / truly (ani mamash ohev…)</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>274</td>
+<td>בדיוק</td>
+<td>bidiyuk</td>
+<td>exactly</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>275</td>
+<td>אפילו</td>
+<td>a<strong>FI</strong>lu</td>
+<td>even</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>276</td>
+<td>רק</td>
+<td>rak</td>
+<td>only</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>277</td>
+<td>כמעט</td>
+<td>kim'at</td>
+<td>almost</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>278</td>
+<td>יותר</td>
+<td>yoter</td>
+<td>more (yoter tov = better)</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>279</td>
+<td>פחות</td>
+<td>pakhot</td>
+<td>less</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>280</td>
+<td>הכי</td>
+<td>hakhi</td>
+<td>the most (hakhi tov = the best)</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>281</td>
+<td>דעה</td>
+<td>de'a</td>
+<td>opinion (lefi da'ati = in my opinion)</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>282</td>
+<td>לפי</td>
+<td>lefi</td>
+<td>according to</td>
+<td>prep</td>
+</tr>
+<tr>
+<td>283</td>
+<td>דומה</td>
+<td>dome</td>
+<td>similar (dome le- = similar to)</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>284</td>
+<td>שונה</td>
+<td>shone</td>
+<td>different</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>285</td>
+<td>אותו דבר</td>
+<td>oto davar</td>
+<td>the same thing</td>
+<td>phr</td>
+</tr>
+<tr>
+<td>286</td>
+<td>משהו</td>
+<td><strong>MA</strong>shehu</td>
+<td>something</td>
+<td>pron</td>
+</tr>
+<tr>
+<td>287</td>
+<td>מישהו</td>
+<td><strong>MI</strong>shehu</td>
+<td>someone</td>
+<td>pron</td>
+</tr>
+<tr>
+<td>288</td>
+<td>שום דבר</td>
+<td>shum davar</td>
+<td>nothing</td>
+<td>phr</td>
+</tr>
+<tr>
+<td>289</td>
+<td>הכול</td>
+<td>hakol</td>
+<td>everything</td>
+<td>pron</td>
+</tr>
+<tr>
+<td>290</td>
+<td>לפעמים</td>
+<td>lif'amim</td>
+<td>sometimes</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>291</td>
+<td>אף פעם</td>
+<td>af <strong>PA</strong>'am</td>
+<td>never (+ lo)</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>292</td>
+<td>עוד לא</td>
+<td>od lo</td>
+<td>not yet</td>
+<td>adv</td>
+</tr>
+</tbody>
+</table>
+<h2>Week 10 — Hobbies &amp; Free Time (293–320)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Hebrew</th>
+<th>Translit</th>
+<th>English</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>293</td>
+<td>משחק</td>
+<td>mesakhek</td>
+<td>play (game/sport)</td>
+<td>v</td>
+</tr>
+<tr>
+<td>294</td>
+<td>כדורגל</td>
+<td>kadu<strong>RE</strong>gel</td>
+<td>soccer</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>295</td>
+<td>ספורט</td>
+<td>sport</td>
+<td>sports</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>296</td>
+<td>שוחה</td>
+<td>sokhe</td>
+<td>swim</td>
+<td>v</td>
+</tr>
+<tr>
+<td>297</td>
+<td>מטייל</td>
+<td>metayel</td>
+<td>hike / travel around</td>
+<td>v</td>
+</tr>
+<tr>
+<td>298</td>
+<td>מבשל</td>
+<td>mevashel</td>
+<td>cook</td>
+<td>v</td>
+</tr>
+<tr>
+<td>299</td>
+<td>שר</td>
+<td>shar</td>
+<td>sing</td>
+<td>v</td>
+</tr>
+<tr>
+<td>300</td>
+<td>רוקד</td>
+<td>roked</td>
+<td>dance</td>
+<td>v</td>
+</tr>
+<tr>
+<td>301</td>
+<td>מנגן</td>
+<td>menagen (be-)</td>
+<td>play (an instrument)</td>
+<td>v</td>
+</tr>
+<tr>
+<td>302</td>
+<td>קורא</td>
+<td>kore</td>
+<td>read</td>
+<td>v</td>
+</tr>
+<tr>
+<td>303</td>
+<td>טיול</td>
+<td>tiyul</td>
+<td>trip / hike</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>304</td>
+<td>חופשה</td>
+<td>khufsha</td>
+<td>vacation</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>305</td>
+<td>תחביב</td>
+<td>takhbiv</td>
+<td>hobby</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>306</td>
+<td>מסיבה</td>
+<td>mesiba</td>
+<td>party</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>307</td>
+<td>יום הולדת</td>
+<td>yom hu<strong>LE</strong>det</td>
+<td>birthday</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>308</td>
+<td>מתנה</td>
+<td>matana</td>
+<td>gift</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>309</td>
+<td>חג</td>
+<td>khag</td>
+<td>holiday (khag sameakh!)</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>310</td>
+<td>סוף שבוע</td>
+<td>sof shavua</td>
+<td>weekend (slang: sofash)</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>311</td>
+<td>פנוי</td>
+<td>panui</td>
+<td>free / available</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>312</td>
+<td>עסוק</td>
+<td>asuk</td>
+<td>busy</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>313</td>
+<td>מחכה</td>
+<td>mekhake (le-)</td>
+<td>wait (for)</td>
+<td>v</td>
+</tr>
+<tr>
+<td>314</td>
+<td>טבע</td>
+<td><strong>TE</strong>va</td>
+<td>nature</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>315</td>
+<td>הר</td>
+<td>har</td>
+<td>mountain</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>316</td>
+<td>תמונה</td>
+<td>tmuna</td>
+<td>picture / photo</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>317</td>
+<td>משחק</td>
+<td>miskhak</td>
+<td>game</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>318</td>
+<td>כלב</td>
+<td><strong>KE</strong>lev</td>
+<td>dog</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>319</td>
+<td>חתול</td>
+<td>khatul</td>
+<td>cat</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>320</td>
+<td>חדר כושר</td>
+<td>khadar <strong>KO</strong>sher</td>
+<td>gym</td>
+<td>n(m)</td>
+</tr>
+</tbody>
+</table>
+<h2>Week 11 — Abstract, Storytelling &amp; Gauntlet Lexicon (321–348)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Hebrew</th>
+<th>Translit</th>
+<th>English</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>321</td>
+<td>עולם</td>
+<td>olam</td>
+<td>world</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>322</td>
+<td>חיים</td>
+<td>khayim</td>
+<td>life</td>
+<td>n(m.pl)</td>
+</tr>
+<tr>
+<td>323</td>
+<td>סיבה</td>
+<td>siba</td>
+<td>reason</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>324</td>
+<td>שאלה</td>
+<td>she'ela</td>
+<td>question</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>325</td>
+<td>תשובה</td>
+<td>tshuva</td>
+<td>answer</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>326</td>
+<td>סיפור</td>
+<td>sipur</td>
+<td>story</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>327</td>
+<td>דוגמה</td>
+<td>dugma</td>
+<td>example</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>328</td>
+<td>למשל</td>
+<td>lemashal</td>
+<td>for example</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>329</td>
+<td>זאת אומרת</td>
+<td>zot o<strong>ME</strong>ret</td>
+<td>that is / I mean</td>
+<td>phr</td>
+</tr>
+<tr>
+<td>330</td>
+<td>חוץ מזה</td>
+<td>khutz mi-ze</td>
+<td>besides that</td>
+<td>phr</td>
+</tr>
+<tr>
+<td>331</td>
+<td>קודם כל</td>
+<td><strong>KO</strong>dem kol</td>
+<td>first of all</td>
+<td>phr</td>
+</tr>
+<tr>
+<td>332</td>
+<td>בסוף</td>
+<td>basof</td>
+<td>in the end</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>333</td>
+<td>פתאום</td>
+<td>pit'om</td>
+<td>suddenly</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>334</td>
+<td>מקווה</td>
+<td>mekave</td>
+<td>hope</td>
+<td>v</td>
+</tr>
+<tr>
+<td>335</td>
+<td>בטוח</td>
+<td>ba<strong>TU</strong>akh</td>
+<td>sure / certain</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>336</td>
+<td>מתרגש</td>
+<td>mitragesh</td>
+<td>excited</td>
+<td>adj/v</td>
+</tr>
+<tr>
+<td>337</td>
+<td>מודאג</td>
+<td>mud'ag</td>
+<td>worried</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>338</td>
+<td>שואל</td>
+<td>sho'el</td>
+<td>ask</td>
+<td>v</td>
+</tr>
+<tr>
+<td>339</td>
+<td>עונה</td>
+<td>one</td>
+<td>answer</td>
+<td>v</td>
+</tr>
+<tr>
+<td>340</td>
+<td>מספר</td>
+<td>mesaper</td>
+<td>tell (a story)</td>
+<td>v</td>
+</tr>
+<tr>
+<td>341</td>
+<td>מנסה</td>
+<td>menase</td>
+<td>try</td>
+<td>v</td>
+</tr>
+<tr>
+<td>342</td>
+<td>עוזר</td>
+<td>ozer (le-)</td>
+<td>help</td>
+<td>v</td>
+</tr>
+<tr>
+<td>343</td>
+<td>נותן</td>
+<td>noten</td>
+<td>give</td>
+<td>v</td>
+</tr>
+<tr>
+<td>344</td>
+<td>לוקח</td>
+<td>lo<strong>KE</strong>akh</td>
+<td>take</td>
+<td>v</td>
+</tr>
+<tr>
+<td>345</td>
+<td>מכיר</td>
+<td>makir</td>
+<td>know (a person/place)</td>
+<td>v</td>
+</tr>
+<tr>
+<td>346</td>
+<td>חלום</td>
+<td>khalom</td>
+<td>dream</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>347</td>
+<td>מעדיף</td>
+<td>ma'adif</td>
+<td>prefer</td>
+<td>v</td>
+</tr>
+<tr>
+<td>348</td>
+<td>בדרך כלל</td>
+<td>be<strong>DE</strong>rekh klal</td>
+<td>usually</td>
+<td>adv</td>
+</tr>
+</tbody>
+</table>
+<h2>Week 12 — Work Talk &amp; Explaining Yourself (349–375)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Hebrew</th>
+<th>Translit</th>
+<th>English</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>349</td>
+<td>חברה</td>
+<td>khevra</td>
+<td>company (same word as "society")</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>350</td>
+<td>עסק</td>
+<td><strong>E</strong>sek</td>
+<td>business (asakim = business affairs)</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>351</td>
+<td>לקוח</td>
+<td>la<strong>KO</strong>akh</td>
+<td>customer / client</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>352</td>
+<td>פרויקט</td>
+<td>pro<strong>YEKT</strong></td>
+<td>project</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>353</td>
+<td>פגישה</td>
+<td>pgisha</td>
+<td>meeting</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>354</td>
+<td>תוכנית</td>
+<td>tokhnit</td>
+<td>plan / program</td>
+<td>n(f)</td>
+</tr>
+<tr>
+<td>355</td>
+<td>שירות</td>
+<td>sherut</td>
+<td>service</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>356</td>
+<td>מוכר</td>
+<td>mokher</td>
+<td>sell</td>
+<td>v</td>
+</tr>
+<tr>
+<td>357</td>
+<td>עוסק ב-</td>
+<td>osek be-</td>
+<td>be engaged in / work in (field)</td>
+<td>v</td>
+</tr>
+<tr>
+<td>358</td>
+<td>מסתדר</td>
+<td>mistader</td>
+<td>manage / get along / work out fine</td>
+<td>v</td>
+</tr>
+<tr>
+<td>359</td>
+<td>בעיקר</td>
+<td>be'ikar</td>
+<td>mainly</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>360</td>
+<td>כמו</td>
+<td>kmo</td>
+<td>like / as (kmo ze = like this)</td>
+<td>prep</td>
+</tr>
+<tr>
+<td>361</td>
+<td>בין</td>
+<td>bein</td>
+<td>between</td>
+<td>prep</td>
+</tr>
+<tr>
+<td>362</td>
+<td>לפני</td>
+<td>lifnei</td>
+<td>before</td>
+<td>prep</td>
+</tr>
+<tr>
+<td>363</td>
+<td>אחרי</td>
+<td>akharei</td>
+<td>after</td>
+<td>prep</td>
+</tr>
+<tr>
+<td>364</td>
+<td>מוכן</td>
+<td>mukhan</td>
+<td>ready</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>365</td>
+<td>מגיע</td>
+<td>ma<strong>GI</strong>a</td>
+<td>arrive / (magia li = I deserve it)</td>
+<td>v</td>
+</tr>
+<tr>
+<td>366</td>
+<td>מדהים</td>
+<td>madhim</td>
+<td>amazing</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>367</td>
+<td>לא משנה</td>
+<td>lo meshane</td>
+<td>doesn't matter / never mind</td>
+<td>phr</td>
+</tr>
+<tr>
+<td>368</td>
+<td>נושא</td>
+<td>nose</td>
+<td>topic / subject</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>369</td>
+<td>כסף</td>
+<td><strong>KE</strong>sef</td>
+<td>money</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>370</td>
+<td>שקל</td>
+<td><strong>SHE</strong>kel</td>
+<td>shekel</td>
+<td>n(m)</td>
+</tr>
+<tr>
+<td>371</td>
+<td>אנשים</td>
+<td>anashim</td>
+<td>people</td>
+<td>n(m.pl)</td>
+</tr>
+<tr>
+<td>372</td>
+<td>ביחד</td>
+<td>be<strong>YA</strong>khad</td>
+<td>together</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>373</td>
+<td>לבד</td>
+<td>levad</td>
+<td>alone</td>
+<td>adv</td>
+</tr>
+<tr>
+<td>374</td>
+<td>אמריקאי</td>
+<td>amerika'i</td>
+<td>American (f: amerika'it)</td>
+<td>adj</td>
+</tr>
+<tr>
+<td>375</td>
+<td>ישראלי</td>
+<td>yisre'eli</td>
+<td>Israeli (f: yisre'elit)</td>
+<td>adj</td>
+</tr>
+</tbody>
+</table>
+<h2>Week 12–13 — The Repair Kit (376–385) — drilled from Week 1, owned by now</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Hebrew</th>
+<th>Translit</th>
+<th>English</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>376</td>
+<td>אפשר לחזור על זה?</td>
+<td>efshar lakhzor al ze?</td>
+<td>can you repeat that?</td>
+<td>phr</td>
+</tr>
+<tr>
+<td>377</td>
+<td>מה זאת אומרת ___?</td>
+<td>ma zot omeret ___?</td>
+<td>what does ___ mean?</td>
+<td>phr</td>
+</tr>
+<tr>
+<td>378</td>
+<td>איך אומרים ___ בעברית?</td>
+<td>eikh omrim ___ be'ivrit?</td>
+<td>how do you say ___ in Hebrew?</td>
+<td>phr</td>
+</tr>
+<tr>
+<td>379</td>
+<td>יותר לאט, בבקשה</td>
+<td>yoter le'at, bevakasha</td>
+<td>slower, please</td>
+<td>phr</td>
+</tr>
+<tr>
+<td>380</td>
+<td>רגע, אני חושב</td>
+<td><strong>RE</strong>ga, ani khoshev</td>
+<td>hold on, I'm thinking</td>
+<td>phr</td>
+</tr>
+<tr>
+<td>381</td>
+<td>הבנתי</td>
+<td>he<strong>VAN</strong>ti</td>
+<td>got it / understood</td>
+<td>phr</td>
+</tr>
+<tr>
+<td>382</td>
+<td>נכון?</td>
+<td>nakhon?</td>
+<td>right? (tag question — buys time)</td>
+<td>phr</td>
+</tr>
+<tr>
+<td>383</td>
+<td>מה דעתך?</td>
+<td>ma da'atkha? (to f: da'atekh)</td>
+<td>what do you think?</td>
+<td>phr</td>
+</tr>
+<tr>
+<td>384</td>
+<td>ספר לי על…</td>
+<td>saper li al… (to f: sapri li)</td>
+<td>tell me about…</td>
+<td>phr</td>
+</tr>
+<tr>
+<td>385</td>
+<td>שנייה</td>
+<td>shniya</td>
+<td>one sec</td>
+<td>phr</td>
+</tr>
+</tbody>
+</table>
+<h2>Week 13 — Your Personal Lexicon (386–400): 15 slots YOU fill</h2>
+<p>The gauntlet requires explaining YOUR work and YOUR life. In Week 11 (Day 62 in the syllabus), sit with your tutor and fill these 15 slots with the words you personally need — job title, field, product, city, hobby specifics. Look them up together, verify pronunciation live, add to <a href="https://apps.ankiweb.net" target="_blank" rel="noopener">Anki</a> same day.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Hebrew</th>
+<th>Translit</th>
+<th>English</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>386–400</td>
+<td>______</td>
+<td>______</td>
+<td>______</td>
+<td>e.g., your profession, your industry, 3 verbs specific to your work, your city, your partner/kids' descriptors, your top 2 hobbies' key nouns</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total: 400.</strong> That's the cap. Every word you're tempted to add past 400 must evict one.</p></section>
+<section class="doc" id="sec-05"><div class="secbar"><span class="chip">05</span><a class="top" href="#toc">↑ Contents</a></div><h1>Present-Tense Verb Tables + Inflected Prepositions</h1>
+<p>Present tense has exactly <strong>4 forms</strong>: masculine singular (m), feminine singular (f), masculine plural (mpl), feminine plural (fpl). The form matches the SPEAKER/SUBJECT, not the listener: <em>ani rotze</em> (man speaking), <em>ani rotza</em> (woman speaking), <em>anakhnu rotzim</em>.</p>
+<p>Spoken shortcut: mixed groups and even many all-female groups use the m.pl form in casual speech. Learn fpl for recognition; don't sweat producing it.</p>
+<p><strong>A note on the roster:</strong> these tables are the verb engine's full core — including a few verbs (omer "say", roe "see", shomea "hear") that hold no numbered row in file 04's 400. They count anyway: card them, drill all 4 forms, own them like any tier-mate. The cap counts file 04's rows; the engine runs on these tables.</p>
+<h2>Tier 1 — The Big 10 (Week 3–4; these carry half of all conversation)</h2>
+<table>
+<thead>
+<tr>
+<th>Verb</th>
+<th>m</th>
+<th>f</th>
+<th>mpl</th>
+<th>fpl</th>
+<th>Hebrew (m)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>want</td>
+<td>rotze</td>
+<td>rotza</td>
+<td>rotzim</td>
+<td>rotzot</td>
+<td>רוצה</td>
+</tr>
+<tr>
+<td>like/love</td>
+<td>ohev</td>
+<td>ohevet</td>
+<td>ohavim</td>
+<td>ohavot</td>
+<td>אוהב</td>
+</tr>
+<tr>
+<td>can</td>
+<td>yakhol</td>
+<td>yekhola</td>
+<td>yekholim</td>
+<td>yekholot</td>
+<td>יכול</td>
+</tr>
+<tr>
+<td>need</td>
+<td>tzarikh</td>
+<td>tzrikha</td>
+<td>tzrikhim</td>
+<td>tzrikhot</td>
+<td>צריך</td>
+</tr>
+<tr>
+<td>know (facts)</td>
+<td>yodea</td>
+<td>yoda'at</td>
+<td>yod'im</td>
+<td>yod'ot</td>
+<td>יודע</td>
+</tr>
+<tr>
+<td>speak</td>
+<td>medaber</td>
+<td>medaberet</td>
+<td>medabrim</td>
+<td>medabrot</td>
+<td>מדבר</td>
+</tr>
+<tr>
+<td>understand</td>
+<td>mevin</td>
+<td>mevina</td>
+<td>mevinim</td>
+<td>mevinot</td>
+<td>מבין</td>
+</tr>
+<tr>
+<td>live/reside</td>
+<td>gar</td>
+<td>gara</td>
+<td>garim</td>
+<td>garot</td>
+<td>גר</td>
+</tr>
+<tr>
+<td>work</td>
+<td>oved</td>
+<td>ovedet</td>
+<td>ovdim</td>
+<td>ovdot</td>
+<td>עובד</td>
+</tr>
+<tr>
+<td>learn/study</td>
+<td>lomed</td>
+<td>lomedet</td>
+<td>lomdim</td>
+<td>lomdot</td>
+<td>לומד</td>
+</tr>
+</tbody>
+</table>
+<h2>Tier 2 — Daily engine (Weeks 4–6)</h2>
+<table>
+<thead>
+<tr>
+<th>Verb</th>
+<th>m</th>
+<th>f</th>
+<th>mpl</th>
+<th>fpl</th>
+<th>Hebrew (m)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>eat</td>
+<td>okhel</td>
+<td>okhelet</td>
+<td>okhlim</td>
+<td>okhlot</td>
+<td>אוכל</td>
+</tr>
+<tr>
+<td>drink</td>
+<td>shote</td>
+<td>shota</td>
+<td>shotim</td>
+<td>shotot</td>
+<td>שותה</td>
+</tr>
+<tr>
+<td>go/walk</td>
+<td>holekh</td>
+<td>holekhet</td>
+<td>holkhim</td>
+<td>holkhot</td>
+<td>הולך</td>
+</tr>
+<tr>
+<td>come</td>
+<td>ba</td>
+<td>ba'a</td>
+<td>ba'im</td>
+<td>ba'ot</td>
+<td>בא</td>
+</tr>
+<tr>
+<td>do/make</td>
+<td>ose</td>
+<td>osa</td>
+<td>osim</td>
+<td>osot</td>
+<td>עושה</td>
+</tr>
+<tr>
+<td>say</td>
+<td>omer</td>
+<td>omeret</td>
+<td>omrim</td>
+<td>omrot</td>
+<td>אומר</td>
+</tr>
+<tr>
+<td>see</td>
+<td>roe</td>
+<td>roa</td>
+<td>ro'im</td>
+<td>ro'ot</td>
+<td>רואה</td>
+</tr>
+<tr>
+<td>hear</td>
+<td>shomea</td>
+<td>shoma'at</td>
+<td>shom'im</td>
+<td>shom'ot</td>
+<td>שומע</td>
+</tr>
+<tr>
+<td>think</td>
+<td>khoshev</td>
+<td>khoshevet</td>
+<td>khoshvim</td>
+<td>khoshvot</td>
+<td>חושב</td>
+</tr>
+<tr>
+<td>know (a person/place)</td>
+<td>makir</td>
+<td>makira</td>
+<td>makirim</td>
+<td>makirot</td>
+<td>מכיר</td>
+</tr>
+<tr>
+<td>travel/go (by vehicle)</td>
+<td>nosea</td>
+<td>nosa'at</td>
+<td>nos'im</td>
+<td>nos'ot</td>
+<td>נוסע</td>
+</tr>
+<tr>
+<td>buy</td>
+<td>kone</td>
+<td>kona</td>
+<td>konim</td>
+<td>konot</td>
+<td>קונה</td>
+</tr>
+</tbody>
+</table>
+<h2>Tier 3 — Routine &amp; gauntlet verbs (Weeks 7–11)</h2>
+<table>
+<thead>
+<tr>
+<th>Verb</th>
+<th>m</th>
+<th>f</th>
+<th>mpl</th>
+<th>fpl</th>
+<th>Hebrew (m)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>feel</td>
+<td>margish</td>
+<td>margisha</td>
+<td>margishim</td>
+<td>margishot</td>
+<td>מרגיש</td>
+</tr>
+<tr>
+<td>ask</td>
+<td>sho'el</td>
+<td>sho'elet</td>
+<td>sho'alim</td>
+<td>sho'alot</td>
+<td>שואל</td>
+</tr>
+<tr>
+<td>answer</td>
+<td>one</td>
+<td>ona</td>
+<td>onim</td>
+<td>onot</td>
+<td>עונה</td>
+</tr>
+<tr>
+<td>try</td>
+<td>menase</td>
+<td>menasa</td>
+<td>menasim</td>
+<td>menasot</td>
+<td>מנסה</td>
+</tr>
+<tr>
+<td>start</td>
+<td>matkhil</td>
+<td>matkhila</td>
+<td>matkhilim</td>
+<td>matkhilot</td>
+<td>מתחיל</td>
+</tr>
+<tr>
+<td>finish</td>
+<td>gomer</td>
+<td>gomeret</td>
+<td>gomrim</td>
+<td>gomrot</td>
+<td>גומר</td>
+</tr>
+<tr>
+<td>return/come back</td>
+<td>khozer</td>
+<td>khozeret</td>
+<td>khozrim</td>
+<td>khozrot</td>
+<td>חוזר</td>
+</tr>
+<tr>
+<td>get up</td>
+<td>kam</td>
+<td>kama</td>
+<td>kamim</td>
+<td>kamot</td>
+<td>קם</td>
+</tr>
+<tr>
+<td>sleep</td>
+<td>yashen</td>
+<td>yeshena</td>
+<td>yeshenim</td>
+<td>yeshenot</td>
+<td>ישן</td>
+</tr>
+<tr>
+<td>read</td>
+<td>kore</td>
+<td>koret</td>
+<td>kor'im</td>
+<td>kor'ot</td>
+<td>קורא</td>
+</tr>
+<tr>
+<td>pay</td>
+<td>meshalem</td>
+<td>meshalemet</td>
+<td>meshalmim</td>
+<td>meshalmot</td>
+<td>משלם</td>
+</tr>
+<tr>
+<td>give</td>
+<td>noten</td>
+<td>notenet</td>
+<td>notnim</td>
+<td>notnot</td>
+<td>נותן</td>
+</tr>
+<tr>
+<td>take</td>
+<td>lokeakh</td>
+<td>lokakhat</td>
+<td>lokkhim</td>
+<td>lokkhot</td>
+<td>לוקח</td>
+</tr>
+<tr>
+<td>get/receive</td>
+<td>mekabel</td>
+<td>mekabelet</td>
+<td>mekablim</td>
+<td>mekablot</td>
+<td>מקבל</td>
+</tr>
+<tr>
+<td>send</td>
+<td>sho<strong>LE</strong>akh</td>
+<td>sho<strong>LA</strong>khat</td>
+<td>sholkhim</td>
+<td>sholkhot</td>
+<td>שולח</td>
+</tr>
+<tr>
+<td>help</td>
+<td>ozer</td>
+<td>ozeret</td>
+<td>ozrim</td>
+<td>ozrot</td>
+<td>עוזר</td>
+</tr>
+<tr>
+<td>tell (a story)</td>
+<td>mesaper</td>
+<td>mesaperet</td>
+<td>mesaprim</td>
+<td>mesaprot</td>
+<td>מספר</td>
+</tr>
+<tr>
+<td>use</td>
+<td>mishtamesh (be-)</td>
+<td>mishtameshet</td>
+<td>mishtamshim</td>
+<td>mishtamshot</td>
+<td>משתמש</td>
+</tr>
+<tr>
+<td>wait</td>
+<td>mekhake (le-)</td>
+<td>mekhaka</td>
+<td>mekhakim</td>
+<td>mekhakot</td>
+<td>מחכה</td>
+</tr>
+<tr>
+<td>play (game/sport)</td>
+<td>mesakhek</td>
+<td>mesakheket</td>
+<td>mesakhakim</td>
+<td>mesakhakot</td>
+<td>משחק</td>
+</tr>
+<tr>
+<td>cook</td>
+<td>mevashel</td>
+<td>mevashelet</td>
+<td>mevashlim</td>
+<td>mevashlot</td>
+<td>מבשל</td>
+</tr>
+<tr>
+<td>sing</td>
+<td>shar</td>
+<td>shara</td>
+<td>sharim</td>
+<td>sharot</td>
+<td>שר</td>
+</tr>
+<tr>
+<td>hope</td>
+<td>mekave</td>
+<td>mekava</td>
+<td>mekavim</td>
+<td>mekavot</td>
+<td>מקווה</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pattern cheats (not rules to memorize — just noticing):</strong>
+- Verbs ending in <strong>-e</strong> (rotze, ose, roe, kone, shote…): f = -a, mpl = -im, fpl = -ot, dropping the e.
+- Verbs with <strong>-ea</strong> (yodea, shomea, nosea): f = -a'at (yoda'at), plurals squeeze: yod'im.
+- <strong>me-/mi- prefix verbs</strong> (medaber, mekabel, mishtamesh): f adds -et, plurals -im/-ot with a vowel squeeze (medabrim).
+- When stuck: <strong><a href="https://www.pealim.com" target="_blank" rel="noopener">Pealim.com</a></strong>, type the English, read the present-tense row, move on.</p>
+<h2>"To have" — not a verb</h2>
+<table>
+<thead>
+<tr>
+<th>Meaning</th>
+<th>Pattern</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I have</td>
+<td><strong>yesh li</strong> + noun</td>
+<td>yesh li makhshev — I have a computer</td>
+</tr>
+<tr>
+<td>I don't have</td>
+<td><strong>ein li</strong> + noun</td>
+<td>ein li zman — I don't have time</td>
+</tr>
+<tr>
+<td>there is / there isn't</td>
+<td>yesh / ein</td>
+<td>yesh be'aya — there's a problem</td>
+</tr>
+</tbody>
+</table>
+<h2>The 5 Inflected Prepositions (memorize as songs — they're the same 9 endings)</h2>
+<table>
+<thead>
+<tr>
+<th>Person</th>
+<th>shel (of/'s)</th>
+<th>le- (to/for)</th>
+<th>et (obj. marker)</th>
+<th>im (with)</th>
+<th>al (on/about)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>me</td>
+<td>sheli</td>
+<td>li</td>
+<td>oti</td>
+<td>iti</td>
+<td>alai</td>
+</tr>
+<tr>
+<td>you (m)</td>
+<td>shelkha</td>
+<td>lekha</td>
+<td>otkha</td>
+<td>itkha</td>
+<td>ale<strong>kha</strong></td>
+</tr>
+<tr>
+<td>you (f)</td>
+<td>shelakh</td>
+<td>lakh</td>
+<td>otakh</td>
+<td>itakh</td>
+<td>ala<strong>yikh</strong></td>
+</tr>
+<tr>
+<td>him</td>
+<td>shelo</td>
+<td>lo</td>
+<td>oto</td>
+<td>ito</td>
+<td>alav</td>
+</tr>
+<tr>
+<td>her</td>
+<td>shela</td>
+<td>la</td>
+<td>ota</td>
+<td>ita</td>
+<td>ale<strong>ha</strong></td>
+</tr>
+<tr>
+<td>us</td>
+<td>shelanu</td>
+<td>lanu</td>
+<td>otanu</td>
+<td>itanu</td>
+<td>aleinu</td>
+</tr>
+<tr>
+<td>you (pl)</td>
+<td>shelakhem</td>
+<td>lakhem</td>
+<td>etkhem</td>
+<td>itkhem</td>
+<td>aleikhem</td>
+</tr>
+<tr>
+<td>them</td>
+<td>shelahem</td>
+<td>lahem</td>
+<td>otam</td>
+<td>itam</td>
+<td>aleihem</td>
+</tr>
+</tbody>
+</table>
+<p>Notes: <strong>et</strong> appears before DEFINITE objects only (ani ohev kafe / ani ohev <strong>et ha</strong>-kafe ha-ze). <strong>et → oti/otkha…</strong> is how you say me/you/him as objects: <em>ata mevin oti?</em> — do you understand me?</p>
+<h2>The copula drop (there is no "am/is/are")</h2>
+<ul>
+<li>ani Scott. — I('m) Scott.</li>
+<li>hi rofa. — she('s) a doctor.</li>
+<li>ze tov. / zot be'aya. — it('s) good / that('s) a problem.</li>
+<li>ha-kafe kar. — the coffee (is) cold.</li>
+<li>Linking two nouns, spoken Hebrew inserts <strong>ze</strong>: avoda <strong>ze</strong> lo hakol — work (is) not everything.</li>
+</ul></section>
+<section class="doc" id="sec-06"><div class="secbar"><span class="chip">06</span><a class="top" href="#toc">↑ Contents</a></div><h1>Ready-to-Run Drills &amp; Dialogues — Weeks 1–3</h1>
+<p>How to run any drill: <strong>out loud, standing, at speaking pace.</strong> Whisper-reading is not studying. Each day = warm-up → pattern drill → dialogue (play BOTH roles, twice) → production task. ~20–25 min total.</p>
+<p>Gender note: drills show both m/f speaker forms as m / (f). Drill YOUR forms first, then the other three — the gauntlet partner won't conjugate themselves to match you.</p>
+<hr />
+<h2>WEEK 1</h2>
+<h3>Day 1 — Sounds + Survival 10</h3>
+<p><strong>Warm-up (sound gym, 5 min):</strong> 10 reps each, exaggerated:
+- kh: khamesh · lekhem · slikha · sameakh · khaver
+- r (throat!): rega · boker · toda raba · erev
+- tz: ktzat · mitz · artzot
+- ' (catch): na'im · me'od · be'aya</p>
+<p><strong>Pattern drill:</strong> respond instantly, 3 laps:
+| Prompt (say it) | Response |
+|---|---|
+| shalom! | shalom! |
+| toda! | bevakasha! |
+| toda raba! | bevakasha! |
+| slikha! | ze beseder / ein be'aya<em> |
+| ma nishma? | beseder! / sababa! |
+</em>preview — full phrase Week 7; rote is fine.</p>
+<p><strong>Dialogue 1 (memorize by end of day):</strong>
+- A: shalom! — B: shalom!
+- A: ma nishma? — B: beseder, toda! (ve-ata? / ve-at?)
+- A: sababa. yalla, bai! — B: bai!</p>
+<p><strong>Production:</strong> greet 5 objects in your house like people. Yes, seriously. shalom, kafe. ma nishma?</p>
+<h3>Day 2 — Pronouns + copula drop</h3>
+<p><strong>Warm-up:</strong> Day 1 dialogue ×2.</p>
+<p><strong>Pattern drill — "X = Y" with no verb.</strong> Point and declare, 2 laps:
+- ani Scott. / ani ___ (your name).
+- ata ___ (name someone m). at ___ (someone f).
+- hu khaver. hi khavera.
+- ze kafe. ze telefon.<em> (today everything is ze; zot enters with feminine nouns on Day 7)
+- anakhnu ___ ve-___.
+</em>telefon previewed; it's Week 8 vocab, allowed as prop.</p>
+<p><strong>Dialogue 2:</strong>
+- A: shalom, ani Dani. — B: shalom Dani, ani ___ .
+- A: na'im me'od! — B: na'im me'od!</p>
+<p><strong>Production:</strong> introduce every person in a family photo with ze/zot + name: ze David. zot Sara. (ze for males/m-things, zot for females/f-things — relationship words arrive Day 7.)</p>
+<h3>Day 3 — ze/zot, ma ze?, tov</h3>
+<p><strong>Warm-up:</strong> sound gym (Day 1 list) 1 lap + Dialogue 2.</p>
+<p><strong>Pattern drill — the pointing game.</strong> Walk your home, 10 objects:
+- ma ze? — ze kafe. ze tov? — ken, ze tov! / lo, ze lo tov.
+- Add: ze gam ___ (also): ze kafe ve-ze gam kafe.</p>
+<p><strong>Dialogue 3:</strong>
+- A: ma ze? — B: ze kafe.
+- A: ze tov? — B: ken, tov me'od!<em> (me'od previewed)
+- A: gam ani rotze!</em> — B: (laugh) rega, rega!
+*rotze previewed as a frozen chunk — it becomes real in Week 3.</p>
+<p><strong>Production:</strong> 2 minutes nonstop pointing-and-naming with ken/lo/tov/gam. Repetition of only 10 words is the point.</p>
+<h3>Day 4 — Where from, where at</h3>
+<p><strong>Warm-up:</strong> Dialogue 3.</p>
+<p><strong>Pattern drill:</strong>
+- eifo ata? / eifo at? — ani po!
+- me'eifo<em> ata? — ani mi-amerika. / mi-nyu york. (</em>me'eifo previewed from W6; high value now)
+- eifo ha-kafe? — po! / sham!
+Run with 5 people + 5 places you know.</p>
+<p><strong>Dialogue 4:</strong>
+- A: shalom! me'eifo ata? — B: ani mi-amerika. ve-ata? — A: ani mi-yisra'el, mi-tel aviv.
+- B: sababa! — A: ken. yalla, bai! — B: bai bai!</p>
+<p><strong>Production:</strong> say where 5 friends are from. ___ mi-___ (copula drop — no verb needed!).</p>
+<h3>Day 5 — THE REPAIR KIT (most important day of the course)</h3>
+<p><strong>Warm-up:</strong> all dialogues 1–4, back to back.</p>
+<p><strong>Pattern drill — panic responses.</strong> Have someone (or a TTS app) read random fast Hebrew at you; respond instantly, rotating:
+1. od pa'am, bevakasha? (again, please?)
+2. yoter le'at, bevakasha (slower, please)
+3. lo hevanti (I didn't understand)
+4. ma zot omeret ___? (what does ___ mean? — repeat their last word into the slot)
+5. rega, ani khoshev (hold on, I'm thinking — frozen chunk)
+10 rounds. The goal: these fire without thought, forever.</p>
+<p><strong>Dialogue 5:</strong>
+- A: (fast gibberish-Hebrew) — B: slikha, lo hevanti. od pa'am, yoter le'at?
+- A: (slower) ma... nishma? — B: ahh! beseder, toda!</p>
+<p><strong>Production:</strong> record yourself saying all 5 repair phrases from memory, cold, 3 rounds. Listen back for kh and r.</p>
+<h3>Day 6 — Integration + first recording</h3>
+<ol>
+<li>Sound gym, 1 lap.</li>
+<li>All 5 dialogues, both roles, ×2.</li>
+<li>Full <a href="https://apps.ankiweb.net" target="_blank" rel="noopener">Anki</a> review.</li>
+<li><strong>Record (30 sec):</strong> shalom! ani <strong><em>. ani mi-</em></strong>. na'im me'od! ma nishma? ... yalla, bai! — Send it to your accountability partner before Shabbat.</li>
+</ol>
+<hr />
+<h2>WEEK 2</h2>
+<h3>Day 7 — Family</h3>
+<p><strong>Warm-up:</strong> repair kit cold test (5 phrases, from memory).</p>
+<p><strong>Pattern drill — the family tree.</strong> Using a real photo:
+- ze aba sheli.* zot ima sheli. (sheli previewed — becomes real tomorrow)
+- ze akh, zot akhot. hu ben, hi bat.
+- ma shem-…? spoken pattern: eikh kor'im lo? — kor'im lo David. (how is he called — they call him David)
+Two laps over your whole family.</p>
+<p><strong>Dialogue 6:</strong>
+- A: yesh<em> mishpakha gdola</em>? — B: ken! yesh ima, aba, akh ve-akhot. (*previews)
+- A: eikh kor'im la-akh? — B: kor'im lo ___.
+- A: sababa!</p>
+<p><strong>Production:</strong> name 8 family members/friends with ze/zot + relationship word.</p>
+<h3>Day 8 — shel: mine, yours, his, hers</h3>
+<p><strong>Warm-up:</strong> Dialogue 6.</p>
+<p><strong>Pattern drill — possession chain.</strong> Grab 5 objects:
+- ze ha-kafe sheli. ze ha-telefon shelkha / shelakh.
+- ha-bayit shelo, ha-dira shela.
+- ha-mishpakha shelanu!
+Then the question loop: shel mi ze? — ze sheli! / ze shel Dani.
+3 laps, faster each time.</p>
+<p><strong>Dialogue 7:</strong>
+- A: slikha, ze ha-telefon shelkha? — B: lo, ze lo sheli. ulai<em> ze shel Maya. (</em>preview W9, gold value)
+- A: Maya! ze shelakh? — C: ken, ze sheli, toda raba!</p>
+<p><strong>Production:</strong> 10 sentences: [object] + shel + [person], mixing all 6 forms you know.</p>
+<h3>Day 9 — yesh li / ein li</h3>
+<p><strong>Warm-up:</strong> shel chain, 1 lap.</p>
+<p><strong>Pattern drill — inventory.</strong>
+- yesh li akh. yesh li akhot? lo — ein li akhot.
+- yesh lekha kafe? — ken, yesh li! / lo, ein li.
+- yesh lanu zman? — ein lanu zman!
+Run through 10 real facts about your life. TRUE sentences stick better.</p>
+<p><strong>Dialogue 8:</strong>
+- A: yesh lekha mishpakha be-yisra'el? — B: lo, ein li. ha-mishpakha sheli be-amerika.
+- A: yesh lekha khaverim<em> po? — B: ken, yesh li khaver ekhad</em>. (*previews: plural -im, ekhad=one m)
+- A: ze tov!</p>
+<p><strong>Production:</strong> 60-second "what I have / don't have" riff: yesh li…, aval ein li…</p>
+<h3>Day 10 — Gender agreement</h3>
+<p><strong>Warm-up:</strong> yesh/ein inventory, 1 lap.</p>
+<p><strong>Pattern drill — the agreement snap.</strong> Say the pair, snap fingers between:
+- yeled katan → yalda ktana
+- bayit gadol → dira gdola
+- khaver tov → khavera tova
+- ish nekhmad → isha nekhmada
+- shem yafe → mishpakha yafa
+- kafe khadash? → dira khadasha
+Then reverse direction. Then random order from English prompts.</p>
+<p><strong>Dialogue 9:</strong>
+- A: yesh lekha dira? — B: ken, dira ktana be-___, aval yafa!
+- A: sababa. ha-bayit sheli gadol aval yashan<em>. (</em>preview) — B: gadol ze tov!</p>
+<p><strong>Production:</strong> describe 8 things you own: [noun] [adjective], genders matching. Check each against the vocab file's gender tags.</p>
+<h3>Day 11 — From, in, languages</h3>
+<p><strong>Warm-up:</strong> agreement snap, 1 lap.</p>
+<p><strong>Pattern drill:</strong>
+- ani mi-amerika; ani be-___ (your city) akhshav<em>. (</em>preview)
+- ha-mishpakha sheli be-nyu york. ha-khaverim sheli be-tel aviv.
+- ivrit — anglit: ani lo yodea<em> ivrit… od lo</em>! (frozen chunks; verbs go live in 2 days)
+- eikh omrim "table" be-ivrit? (repair kit expansion — use it on your tutor forever)</p>
+<p><strong>Dialogue 10:</strong>
+- A: me'eifo ata? — B: mi-artzot ha-brit.
+- A: ve-eifo ata akhshav? — B: ani be-___. ve-ata? — A: be-tel aviv.
+- B: eize yofi!<em> (</em>"how lovely" — memorize this frozen chunk)</p>
+<p><strong>Production:</strong> 10 sentences placing people you know in places: X be-Y, X mi-Y.</p>
+<h3>Day 12 — Integration + recording</h3>
+<ol>
+<li>Repair kit cold test.</li>
+<li>Dialogues 6–10 ×2.</li>
+<li>Agreement snap, 1 fast lap.</li>
+<li><strong>Record (60 sec):</strong> shalom! ani <strong><em>. ani mi-</em></strong>, ve-akhshav ani be-<strong><em>. yesh li mishpakha: aba, ima… ha-mishpakha sheli be-</em></strong>. yesh li khaver tov / khavera tova, kor'im lo/la ___. yalla, bai! — Send it.</li>
+</ol>
+<hr />
+<h2>WEEK 3 — verbs go live. Every verb drill = 4 forms, always.</h2>
+<h3>Day 13 — rotze / ohev</h3>
+<p><strong>Warm-up:</strong> 60-sec recording script from memory.</p>
+<p><strong>Pattern drill A — form ladder.</strong> For each verb, climb: ani rotze → hi rotza → hem rotzim → hen rotzot. Then ohev: ani ohev → at ohevet → anakhnu ohavim → hen ohavot. 5 laps, shuffling pronouns.</p>
+<p><strong>Pattern drill B — true wants.</strong> 10 real sentences: ani rotze kafe. ani ohev et ha-mishpakha sheli (et before definite!). ani lo ohev ___ .</p>
+<p><strong>Dialogue 11:</strong>
+- A: ata rotze kafe? — B: ken! ani mamash<em> ohev kafe. (</em>preview, natural)
+- A: im khalav? — B: lo, bli khalav<em>, toda. (</em>W4 preview)
+- A: bevakasha! — B: toda raba!</p>
+<p><strong>Production:</strong> 90 seconds: what you want and love. Force at least one hi/hu sentence about someone else: ima sheli ohevet te.</p>
+<h3>Day 14 — gar / oved / lomed + be-</h3>
+<p><strong>Warm-up:</strong> form ladder rotze/ohev, 1 lap.</p>
+<p><strong>Pattern drill:</strong> the where-verbs, 4 forms each:
+- ani gar be-___. hu gar be-tel aviv. hem garim be-dira ktana.
+- ani oved be-misrad / mi-ha-bayit. hi ovedet be-beit sefer.
+- ani lomed ivrit! anakhnu lomdim be-universita? lo — anakhnu lomdim ba-bayit.</p>
+<p><strong>Dialogue 12:</strong>
+- A: eifo ata gar? — B: ani gar be-<strong><em>. ze makom tov.
+- A: ve-eifo ata oved? — B: ani oved be-</em></strong> . ve-at? eifo at ovedet?
+- A: ani ovedet be-misrad ba-merkaz<em>. (</em>W6 preview)</p>
+<p><strong>Production:</strong> 10 truths about where people in your life live/work/study — forces 3rd-person forms.</p>
+<h3>Day 15 — medaber / mevin / yodea</h3>
+<p><strong>Warm-up:</strong> Dialogue 12.</p>
+<p><strong>Pattern drill — the language card.</strong> (You will say these exact things on Day 90.)
+- ani medaber anglit, ve-ani lomed ivrit.
+- ani medaber ktzat ivrit. ani mevin ktzat, aval ani lo medaber tov.
+- at medaberet le'at, bevakasha? (to f tutor) / ata medaber le'at?
+- ani lo yodea… ani yodea! hi yoda'at. hem yod'im.
+Ladder all three verbs through 4 forms.</p>
+<p><strong>Dialogue 13:</strong>
+- A: ata medaber ivrit? — B: ktzat! ani lomed ivrit akhshav.
+- A: (fast Hebrew) — B: rega, rega — lo hevanti. yoter le'at, bevakasha?
+- A: (slow) a-ta me-da-ber tov! — B: toda! ani mevin yoter mi-she-ani medaber.<em>
+</em>"I understand more than I speak" — memorize as a chunk; it's the most useful sentence a beginner owns.</p>
+<p><strong>Production:</strong> your language autobiography, 60 sec: what you speak, understand, are learning; who in your family speaks what.</p>
+<h3>Day 16 — Negation + quantity</h3>
+<p><strong>Warm-up:</strong> language card.</p>
+<p><strong>Pattern drill — lo + everything.</strong> Negate 10 sentences you already own: ani lo gar be-tel aviv. hi lo ovedet hayom*. ein li… vs ani lo rotze… (ein negates HAVING; lo negates DOING).
+Then quantity ladder: ktzat ivrit → harbe anglit → me'od + adjective (tov me'od!) → kol yom (every day: ani lomed ivrit kol yom).</p>
+<p><strong>Dialogue 14:</strong>
+- A: ata medaber harbe ivrit? — B: lo harbe — ktzat. aval ani lomed kol yom!
+- A: kol yom?! ze me'od tov. — B: ken, ani tzarikh<em>! (</em>need — goes live in the ladder today too: tzarikh/tzrikha/tzrikhim/tzrikhot; yakhol/yekhola/yekholim/yekholot)</p>
+<p><strong>Production:</strong> 10 sentences mixing lo / ein / ktzat / harbe / kol yom about your real week.</p>
+<h3>Day 17 — Questions with verbs</h3>
+<p><strong>Warm-up:</strong> Dialogue 14.</p>
+<p><strong>Pattern drill — the interrogation loop.</strong> Ask AND answer, out loud, both roles:
+- eifo ata gar? · ma ata ose<em>? (ose previewed) · eifo ata oved? · ma ata lomed? · lama ata lomed ivrit? — ki ani ohev et yisra'el! / ki ha-mishpakha sheli mi-sham. · matai ata lomed? — ba-boker</em>. · kama zman<em>? — sha'a</em> kol yom. (*previews from W4–5, as chunks)
+Two full laps, then answer as OTHER people (hi gara be-..., hem ovdim be-...).</p>
+<p><strong>Dialogue 15 (the proto-gauntlet):</strong>
+- A: shalom! eikh kor'im lekha? — B: kor'im li <strong><em>. — A: me'eifo ata? — B: mi-</em></strong>, aval ani gar be-<strong><em>.
+- A: ma ata ose? — B: ani oved be-</em></strong>. ve-ani lomed ivrit! — A: lama ivrit? — B: ki ani ohev et ha-safa<em>! (</em>ha-safa = the language; gift chunk)
+- A: ata medaber tov! — B: toda, aval ani mevin yoter mi-she-ani medaber.</p>
+<p><strong>Production:</strong> self-interview: record yourself asking all 7 questions and answering. This IS the gauntlet's first 4 minutes, embryo version.</p>
+<h3>Day 18 — PHASE GATE: integration + Week-3 self-check</h3>
+<ol>
+<li>Repair kit cold test (must be instant).</li>
+<li>Dialogues 11–15, both roles.</li>
+<li>Form ladders: all 10 Tier-1 verbs, 4 forms, from English prompts (use <a href="#sec-05">file 05</a>, cover the answers).</li>
+<li><strong>Record the 90-second monologue:</strong> intro + family + city + work + languages + wants. Send it.</li>
+<li><strong>Self-check — must pass all 5 to enter Phase 2</strong> (if not: repeat D16–17 on Sunday and slide the plan one day):</li>
+<li class="ck"><input type="checkbox"> 10 verbs × 4 forms, &lt;3 sec per form from English prompt</li>
+<li class="ck"><input type="checkbox"> agreement snap: 10/10 noun-adj pairs correct</li>
+<li class="ck"><input type="checkbox"> repair kit: 5/5 instant</li>
+<li class="ck"><input type="checkbox"> read 10 Hebrew-script words from vocab file aloud</li>
+<li class="ck"><input type="checkbox"> 90-sec recording contains zero English</li>
+</ol>
+<hr />
+<h2>TEMPLATES FOR WEEKS 4–13</h2>
+<p><strong>T1 — Substitution ladder (10 min).</strong> Take the day's pattern sentence. Swap one slot per rep through 8–10 items from the day's vocab, out loud, then swap the pronoun and do it again. Example (W4): "ani rotze [X] bli [Y]" → 8 foods → then "hi rotza…". End with 3 TRUE sentences about your life.</p>
+<p><strong>T2 — Role-play both sides (10 min).</strong> Script skeleton: greeting → 3 exchanges on the day's topic → repair-kit moment (build one misunderstanding in ON PURPOSE) → closing. Speak both roles, twice, swapping which role you improvise.</p>
+<p><strong>T3 — Timed monologue (10–15 min).</strong> Prompt from syllabus. Speak 2–3 min with the timer visible. Record; listen once; note 3 gaps (things you couldn't say); look up ONLY those (they're tomorrow's warm-up); re-record once. The re-record is the rep that counts.</p>
+<p><strong>T4 — Shadow (10 min).</strong> Take 60–90 seconds of level-appropriate audio (<a href="#sec-08">file 08</a>). Play sentence → pause → repeat, matching melody and pace, not just words. Second pass: speak WITH the audio. Goal is mouth-feel, not comprehension.</p>
+<p><strong>Tutor-day agenda card (write before every session):</strong> 3 things I will say (new grammar in real use) · 2 questions I will ask them · 1 repair phrase I will use even if I don't need it.</p></section>
+<section class="doc" id="sec-07"><div class="secbar"><span class="chip">07</span><a class="top" href="#toc">↑ Contents</a></div><h1>Spaced Repetition &amp; Review System</h1>
+<h2>The deck</h2>
+<p>Build ONE <a href="https://apps.ankiweb.net" target="_blank" rel="noopener">Anki</a> deck from <a href="#sec-04">04 · Core Vocabulary (400)</a>, adding each week's words on its Sunday (or the night before). Card format:</p>
+<ul>
+<li><strong>Front:</strong> English + (for verbs/adjectives) the target form requested, e.g., "want — f.sg"</li>
+<li><strong>Back:</strong> Hebrew script + transliteration. You must SAY it aloud before flipping. Typing is banned (80/20: we don't train writing).</li>
+<li>Verbs get <strong>2 cards</strong>: one for m/f singular pair, one for the plural pair. Nouns with tricky gender get gender in the answer, and you must say it with an agreeing adjective: "dira ktana," "makom tov."</li>
+</ul>
+<h2>Settings (<a href="https://apps.ankiweb.net" target="_blank" rel="noopener">Anki</a> defaults are wrong for a 90-day sprint)</h2>
+<ul>
+<li>New cards/day: <strong>8</strong> (Weeks 1–3: 12 — front-loading is fine while everything is concrete).</li>
+<li>Maximum reviews/day: 150 (you'll never hit it; the cap prevents doom-piles after a holiday).</li>
+<li>Learning steps: <code>1m 10m 1d</code> · Graduating interval: 2 days · Easy interval: 4 days.</li>
+<li>Leech threshold: 4 lapses → the card gets flagged. Leeches go on your <strong>breakdown list</strong> and become that week's T1 drill fodder. Don't suspend them — a leech is exactly the word you need on Day 90.</li>
+</ul>
+<h2>The manual schedule (if you refuse Anki)</h2>
+<p>Word batch learned on day X gets spoken review on: <strong>X+1, X+3, X+7, X+16, X+35</strong>. Keep a paper grid; check boxes. Anki is easier.</p>
+<h2>The 3-touch speaking rule (non-negotiable — this is what converts flashcards to speech)</h2>
+<p>Every new word must be:
+1. <strong>Same day:</strong> used aloud in 3 different sentences of your own making (not the example sentence).
+2. <strong>Next day:</strong> used in 1 sentence during your drill block, from memory.
+3. <strong>That Friday:</strong> appear at least once in your weekly recording. Scan the week's list before recording; work them in.</p>
+<h2>Weekly self-check (every Friday, 10 min, part of the integration day)</h2>
+<ol>
+<li>Anki retention this week ≥85%? (Stats screen.) Below → cut new cards to 5/day next week; the syllabus flexes.</li>
+<li>Speak your four core monologues' CURRENT versions. Do they include this week's grammar?</li>
+<li>Read 10 random Hebrew-script words from the vocab file cold. (Weeks 3+.)</li>
+<li>Repair-kit cold test: someone (or you, alternating roles) fires "ma zot omeret X?" situations — response must be instant.</li>
+<li>Update the breakdown list; pick the top 3 for next week's patch drilling.</li>
+</ol>
+<h2>Recycling rule for old material</h2>
+<p>Nothing is ever "done." Each phase's monologues get re-recorded in the next phase with the new machinery (Week 3 intro → Week 6 version adds routine + city; → Week 9 version adds opinions and glue; → Week 12 version is your gauntlet opener). The gauntlet's first 3 minutes will be, in effect, a monologue you have upgraded eight times.</p></section>
+<section class="doc" id="sec-08"><div class="secbar"><span class="chip">08</span><a class="top" href="#toc">↑ Contents</a></div><h1>Immersion Guide</h1>
+<p>Rules first: immersion is the <strong>warm-up or dessert, never the meal</strong> — 10–15 min/day max. Passive listening while doing dishes counts for zero; every item below comes with an active task. <strong>Availability flag:</strong> platform availability varies by region and changes — verify each pick on YouTube/Netflix/Spotify before relying on it; every phase lists alternates.</p>
+<h2>Phase 1 (Weeks 1–3) — Sound bathing</h2>
+<p>Goal: your ear learns Hebrew's melody; you catch single known words.</p>
+<ol>
+<li><strong><a href="https://open.spotify.com/search/Streetwise+Hebrew" target="_blank" rel="noopener">Streetwise Hebrew</a> podcast (TLV1, Guy Sharett)</strong> — short episodes, one real spoken-Hebrew expression each, English-scaffolded. <em>Use:</em> 1 episode 2×/week (syllabus days marked). First listen straight through; second listen, repeat the target phrase aloud 5×. Keep a "heard it!" list of words from your vocab file.</li>
+<li><strong>One song per week</strong>, looped daily. Week 1: something slow — <a href="https://www.youtube.com/results?search_query=Idan+Raichel" target="_blank" rel="noopener">Idan Raichel</a> ("Mi'ma'amakim" or similar), or classic <a href="https://www.youtube.com/results?search_query=Arik+Einstein" target="_blank" rel="noopener">Arik Einstein</a> ("Ani Ve'ata" — practically built from Week-1 pronouns). Weeks 2–3: <a href="https://www.youtube.com/results?search_query=Static+Ben+El" target="_blank" rel="noopener">Static &amp; Ben El</a> or <a href="https://www.youtube.com/results?search_query=Omer+Adam" target="_blank" rel="noopener">Omer Adam</a> for energy. <em>Use:</em> read the transliterated lyrics once (Google "<a href="https://shironet.mako.co.il" target="_blank" rel="noopener">shironet</a> + song name" for lyrics; flag: lyric sites are Hebrew-only — paste into Google Translate for translit). Learn the chorus by heart by Friday; sing it in the shower. A memorized chorus is a pronunciation gym you carry everywhere.</li>
+<li><strong>Kids' TV, 5-min clips</strong> — search YouTube for <strong>"פרפר נחמד"</strong> (<a href="https://www.youtube.com/results?search_query=%D7%A4%D7%A8%D7%A4%D7%A8+%D7%A0%D7%97%D7%9E%D7%93" target="_blank" rel="noopener">Parpar Nekhmad</a>, the classic preschool show) or <strong><a href="https://www.youtube.com/results?search_query=%D7%9B%D7%90%D7%9F+%D7%97%D7%99%D7%A0%D7%95%D7%9B%D7%99%D7%AA" target="_blank" rel="noopener">Kan Chinuchit</a> (כאן חינוכית)</strong> clips. <em>Use:</em> count how many words you recognize; say each aloud when you catch it. Zero pressure to understand plots.</li>
+</ol>
+<h2>Phase 2 (Weeks 4–7) — Scripted, subtitled, short</h2>
+<p>Goal: follow 3-minute scenes of real (but scripted, everyday) Hebrew with Hebrew subtitles.</p>
+<ol>
+<li><strong><a href="https://www.youtube.com/results?search_query=%D7%A7%D7%95%D7%A4%D7%94+%D7%A8%D7%90%D7%A9%D7%99%D7%AA" target="_blank" rel="noopener">Kupa Rashit</a> (קופה ראשית)</strong> — supermarket-checkout sitcom; short scenes, everyday register, heavy on exactly your vocabulary (food, prices, small talk). Official clips on YouTube. <em>Use — the 3-pass method (spread over 2 syllabus days):</em> Pass 1: no subs, just watch — write down 3 words you caught. Pass 2: Hebrew subs on — pause on lines containing YOUR words; read them aloud. Pass 3 (optional): shadow one 2-line exchange until it sounds like theirs. One 3-min clip per 2 days beats an episode per day.</li>
+<li><strong><a href="https://open.spotify.com/search/Streetwise+Hebrew" target="_blank" rel="noopener">Streetwise Hebrew</a></strong> continues 1–2×/week — now try the target phrase in your next tutor session (tell the tutor: "lamadeti mashehu khadash!" — I learned something new).</li>
+<li><strong>Song of the week</strong> continues; from Week 6, pick songs with clear diction (<a href="https://www.youtube.com/results?search_query=Kaveret+%D7%9B%D7%95%D7%95%D7%A8%D7%AA" target="_blank" rel="noopener">Kaveret</a> classics, <a href="https://www.youtube.com/results?search_query=Shlomo+Artzi" target="_blank" rel="noopener">Shlomo Artzi</a>'s slower work).</li>
+<li>Optional commute filler: <strong><a href="https://www.pimsleur.com" target="_blank" rel="noopener">Pimsleur Hebrew</a></strong> audio lessons (paid) — spoken-first and present-focused, aligned with our method. Skip anything past lesson ~30 (it drifts into past tense — excluded).</li>
+</ol>
+<h2>Phase 3 (Weeks 8–10) — Native volume with scaffolding</h2>
+<p>Goal: 10-minute stretches of native content, twice through, main idea + details in your lexical range.</p>
+<ol>
+<li><strong>A full sitcom, 10 min at a time ×2 passes</strong> — <a href="https://www.youtube.com/results?search_query=%D7%A7%D7%95%D7%A4%D7%94+%D7%A8%D7%90%D7%A9%D7%99%D7%AA" target="_blank" rel="noopener">Kupa Rashit</a> full episodes, or <strong><a href="https://www.google.com/search?q=Beauty+and+the+Baker+Israeli+series+%D7%94%D7%90%D7%95%D7%A4%D7%94+%D7%95%D7%94%D7%99%D7%A4%D7%94" target="_blank" rel="noopener">HaOfe veHaYafa</a> ("Beauty and the Baker")</strong> if you have Netflix (romantic dramedy, clear everyday dialogue). Alternates: <strong>Shnot ha-Shmonim (שנות ה-80)</strong> clips. <em>Use:</em> pass 1 no subs (write the gist in 1 Hebrew sentence — say it aloud); pass 2 Hebrew subs (harvest 3 sentences containing known words; read them aloud). <strong>Avoid Fauda and Shtisel</strong> until after Day 90 — half the dialogue isn't Hebrew, and the speed teaches despair, not Hebrew.</li>
+<li><strong>Slow-Hebrew podcasts:</strong> search "Hebrew Time" or "Slow Hebrew" on Spotify — several teachers produce learner-directed slow-Hebrew shows (flag: names/availability shift; pick whichever slow-Hebrew podcast is active when you look). <em>Use:</em> 10 min, then summarize aloud in 3 Hebrew sentences: "hem medabrim al…".</li>
+<li><strong>Music:</strong> switch to current radio hits — find the <strong><a href="https://glz.co.il" target="_blank" rel="noopener">Galgalatz</a></strong> (גלגלצ) weekly playlist on Spotify. Chorus-memorization continues.</li>
+</ol>
+<h2>Phase 4 (Weeks 11–13) — Unscripted Hebrew (gauntlet conditions)</h2>
+<p>Goal: real humans talking without scripts — exactly what hits you on Day 90.</p>
+<ol>
+<li><strong>Street-interview / vox-pop clips</strong> — YouTube: search <strong>"<a href="https://www.youtube.com/results?search_query=%D7%A8%D7%90%D7%99%D7%95%D7%A0%D7%95%D7%AA+%D7%A8%D7%97%D7%95%D7%91" target="_blank" rel="noopener">ראיונות רחוב</a>"</strong> (street interviews); Kan (כאן), the public broadcaster, has interview shorts on its channels. <em>Use — gauntlet simulation:</em> listen to the interviewer's question, PAUSE, answer it yourself aloud in Hebrew, then hear the Israeli's answer. This is the single highest-transfer exercise in this file.</li>
+<li><strong><a href="https://www.youtube.com/results?search_query=%D7%9E%D7%90%D7%A1%D7%98%D7%A8+%D7%A9%D7%A3+%D7%99%D7%A9%D7%A8%D7%90%D7%9C" target="_blank" rel="noopener">MasterChef Israel</a> / reality clips</strong> (YouTube) — emotional, repetitive, food-heavy vocabulary; judges speak in short, dramatic sentences. <em>Use:</em> pick one contestant; narrate what they're doing in present tense: "hi mevashelet dag. hu lo sameakh…"</li>
+<li><strong><a href="https://glz.co.il" target="_blank" rel="noopener">Galgalatz</a> radio live</strong> (<a href="https://glz.co.il" target="_blank" rel="noopener">glz.co.il</a> or app) — 10 min/day in the background WHILE doing your <a href="https://apps.ankiweb.net" target="_blank" rel="noopener">Anki</a> warm-up (the one sanctioned passive slot): the goal is only for the between-song DJ chatter to stop sounding fast.</li>
+<li>Week 13: taper — your favorite Israeli song and one Kupa Rashit clip you already know. Confidence food, not new input.</li>
+</ol></section>
+<section class="doc" id="sec-09"><div class="secbar"><span class="chip">09</span><a class="top" href="#toc">↑ Contents</a></div><h1>The Day-90 Gauntlet + Mock Versions</h1>
+<h2>Exact format (send this page to your conversation partner in advance)</h2>
+<p><strong>Setup:</strong> 15-minute live video call with a native Israeli speaker — ideally someone you have NOT spoken with regularly (not your main tutor). Camera on, recorded, no notes, no dictionary, no chat window. <strong>English is forbidden for both parties</strong>, with one exception: the learner may use "eikh omrim ___ be'ivrit?" up to <strong>3 times</strong> (it's a Hebrew repair strategy; the ___ may be an English word).</p>
+<p><strong>The 5 segments (partner keeps time):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Min</th>
+<th>Segment</th>
+<th>Partner's job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–2</td>
+<td>Self-intro</td>
+<td>Listen; ask 1 follow-up</td>
+</tr>
+<tr>
+<td>2–5</td>
+<td>Your work</td>
+<td>Ask 2–3 real questions about it</td>
+</tr>
+<tr>
+<td>5–9</td>
+<td>Two-way Q&amp;A</td>
+<td>Answer the learner's questions about YOUR life (learner must ask ≥4); ask some back</td>
+</tr>
+<tr>
+<td>9–12</td>
+<td><strong>Surprise topic</strong></td>
+<td>Partner picks something NOT prepared (a news item, a hypothetical, their weird hobby) and just… talks about it, then asks the learner's opinion</td>
+</tr>
+<tr>
+<td>12–15</td>
+<td>Free conversation</td>
+<td>Wherever it goes; learner must keep it alive — silence &gt;10 sec that the learner doesn't break with a question or repair phrase is noted</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Partner instructions (give verbatim):</strong> speak naturally but not fast; do NOT switch to English if they struggle — slow down instead, and only if asked in Hebrew; note every time you had to repeat/rephrase; fill the rubric right after the call.</p>
+<h2>Scoring rubric — 5 categories × 1–4 points. <strong>Pass = 14/20, no category at 1, ≤3 "eikh omrim" lifelines.</strong></h2>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Comprehension</strong></td>
+<td>Missed most questions</td>
+<td>Understood with many repeats</td>
+<td>Understood most, some rephrasing</td>
+<td>Understood nearly everything first try</td>
+</tr>
+<tr>
+<td><strong>Keeping it alive (interaction &amp; repair)</strong></td>
+<td>Froze/English/dead air</td>
+<td>Survived but partner did all the work</td>
+<td>Used repair kit, asked questions, few stalls</td>
+<td>Drove the conversation; repairs seamless</td>
+</tr>
+<tr>
+<td><strong>Core accuracy</strong> (gender agreement, verb forms, yesh/ein)</td>
+<td>Errors block meaning</td>
+<td>Frequent errors, meaning survives</td>
+<td>Occasional slips, self-corrects</td>
+<td>Consistently correct</td>
+</tr>
+<tr>
+<td><strong>Range</strong></td>
+<td>Couldn't leave memorized ground</td>
+<td>Handled known topics only</td>
+<td>Handled the surprise topic with workarounds</td>
+<td>Flexible across all segments incl. surprise</td>
+</tr>
+<tr>
+<td><strong>Pronunciation &amp; flow</strong></td>
+<td>Hard to understand</td>
+<td>Understandable with effort</td>
+<td>Clear; some hesitation</td>
+<td>Clear, natural rhythm, fillers in Hebrew</td>
+</tr>
+</tbody>
+</table>
+<p>Also record: # of English words used (target: 0), # of lifelines, # of partner repetitions.</p>
+<h2>The 3 Mock Gauntlets</h2>
+<p>Debrief protocol for every mock (30 min, same day or next morning): watch the recording once; extract the <strong>5 worst moments</strong> verbatim; script the sentence you WISH you'd said (tutor or <a href="https://www.pealim.com" target="_blank" rel="noopener">Pealim</a> helps); drill each ×10 aloud; add all 5 to <a href="https://apps.ankiweb.net" target="_blank" rel="noopener">Anki</a>; they headline the next week's patch day.</p>
+<h3>Mock #1 — Week 10, Day 59 · "The friendly 8"</h3>
+<ul>
+<li><strong>Length:</strong> 8 min. <strong>Partner:</strong> your regular tutor, being warm.</li>
+<li><strong>Scope:</strong> segments 1–3 only (intro / work / two-way Q&amp;A) — no surprise topic.</li>
+<li><strong>Aids:</strong> one index card with 5 keywords (not sentences) allowed on the desk.</li>
+<li><strong>Rules:</strong> no English; lifelines unlimited but counted.</li>
+<li><strong>Target: ≥10/20.</strong> Below 10 → add a 4th weekly tutor session in Week 11; the plan continues.</li>
+</ul>
+<h3>Mock #2 — Week 11, Day 65 · "The wobble test"</h3>
+<ul>
+<li><strong>Length:</strong> 12 min. <strong>Partner:</strong> regular tutor, instructed to be <em>neutral</em>, not helpful — normal speed unless asked in Hebrew.</li>
+<li><strong>Scope:</strong> segments 1–4 — first surprise topic appears (tutor pre-selects, tells you nothing).</li>
+<li><strong>Aids:</strong> none.</li>
+<li><strong>Rules:</strong> gauntlet rules; max 5 lifelines.</li>
+<li><strong>Target: ≥12/20</strong>, and specifically ≥2 on Range. Below → Week 12's tutor sessions all become surprise-topic gyms.</li>
+</ul>
+<h3>Mock #3 — Week 12, Day 71 · "The dress rehearsal"</h3>
+<ul>
+<li><strong>Length:</strong> full 15 min, all 5 segments, exact Day-90 conditions.</li>
+<li><strong>Partner:</strong> a native speaker you've never spoken to (book a one-off session with a NEW <a href="https://www.italki.com" target="_blank" rel="noopener">iTalki</a> community tutor — instruct them with the partner page above).</li>
+<li><strong>Aids/Rules:</strong> exactly Day 90. Recorded and scored with the real rubric.</li>
+<li><strong>Target: ≥14/20</strong> = you will pass; spend Week 13 tapering. 12–13 → pass is live; Week 13 attacks the two weakest categories. <strong>&lt;12 → invoke the one-time slide:</strong> move the gauntlet one week, convert Week 13 to a second Week 12. The stakes stay armed either way.</li>
+</ul>
+<h2>Day 90 itself</h2>
+<p>Morning: no studying. One lap of your intro monologue, one favorite song, shower, water. You've had 22+ live tutor conversations and 3 mocks — the gauntlet is the fourth time you've done this exact thing. Afterward: post the video (stakes plan), score it honestly, and go celebrate — <strong>ze magia lekha</strong> (you've earned it).</p></section>
+</main>
+<button id="top-btn" title="Back to top">↑</button>
+<footer>© Scott Mayer · The 80/20 Hebrew Method · Sun–Fri study, Shabbat off · B'hatzlakha! בהצלחה</footer>
+<script>
+document.getElementById('jump').addEventListener('change',e=>{if(e.target.value){document.getElementById(e.target.value).scrollIntoView({behavior:'smooth'});e.target.value='';}});
+const tb=document.getElementById('top-btn');
+addEventListener('scroll',()=>{tb.style.display=scrollY>600?'block':'none'});
+tb.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+// per-section mini TOC from h2/h3
+document.querySelectorAll('section.doc').forEach(sec=>{
+  const hs=sec.querySelectorAll('h2,h3'); if(hs.length<3) return;
+  const d=document.createElement('details'); d.className='mini';
+  d.innerHTML='<summary>On this page</summary>';
+  hs.forEach((h,i)=>{const id=sec.id+'-h'+i; h.id=id;
+    const a=document.createElement('a'); a.href='#'+id;
+    a.textContent=(h.tagName==='H3'?'\u2003':'')+h.textContent; d.appendChild(a);});
+  const h1=sec.querySelector('h1'); (h1||sec.firstChild).after(d);
+});
+// checkbox persistence
+try{
+  document.querySelectorAll('li.ck input').forEach((c,i)=>{
+    const k='heb90-ck-'+i; c.checked=localStorage.getItem(k)==='1';
+    c.addEventListener('change',()=>localStorage.setItem(k,c.checked?'1':'0'));
+  });
+}catch(e){}
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+/* ============================================================
+   WORKBOOK overlay — loaded AFTER ../style.css
+   Write-in exercise components. Same palette/typography.
+   ============================================================ */
+
+/* Exercise block */
+.wb-ex { margin: 9pt 0 10pt 0; break-inside: avoid; }
+.exhead { font-family:"Rubik"; font-weight:700; font-size:10pt; color:var(--navy-2);
+  border-bottom:1.5px solid var(--rule); padding-bottom:2.5pt; margin-bottom:5pt; }
+.exlet { display:inline-block; min-width:13pt; text-align:center; background:var(--navy);
+  color:#fff; border-radius:3px; font-size:9pt; padding:1pt 3pt; margin-right:5pt; }
+.exmeta { font-weight:400; font-size:8.2pt; color:var(--slate); font-style:italic; margin-left:4pt; }
+
+ol.exlist, ul.exlist { margin:2pt 0; padding-left:17pt; }
+ol.exlist li, ul.exlist li { font-family:"Rubik"; font-size:9.4pt; margin:5.5pt 0; }
+
+/* Write-in blanks */
+.blank { border-bottom:1px solid #9fb0c2; display:inline-block; min-width:60pt; height:11pt; vertical-align:baseline; }
+.blank.wide { min-width:130pt; }
+.blank.full { display:block; min-width:0; width:100%; margin-top:3pt; }
+.rowline { border-bottom:1px solid #cfd6de; height:17pt; }
+
+/* Conjugation / drill grids */
+table.drillgrid, table.fixgrid { width:100%; border-collapse:collapse; margin:4pt 0 6pt 0; font-family:"Rubik"; font-size:9.2pt; }
+table.drillgrid th, table.fixgrid th { background:var(--blue-bg); color:var(--navy-2); font-weight:600; font-size:8.2pt;
+  text-transform:uppercase; letter-spacing:.04em; padding:3pt 6pt; text-align:left; border:1px solid var(--rule); }
+table.drillgrid td, table.fixgrid td { border:1px solid var(--rule); padding:3pt 6pt; height:14pt; vertical-align:bottom; }
+table.drillgrid td.stem { background:#fafbfc; font-weight:600; color:var(--navy-2); width:88pt; }
+table.drillgrid td.w, table.fixgrid td.w { background:#fff; }
+table.fixgrid td { height:22pt; }
+table.fixgrid td.ckcell { width:22pt; text-align:center; vertical-align:middle; }
+
+/* Checkboxes & tallies */
+.ck { display:inline-block; width:10pt; height:10pt; border:1.5px solid var(--slate); border-radius:2.5px; vertical-align:-1.5pt; margin:0 2pt; }
+.tally { display:inline-block; min-width:34pt; height:12pt; border:1px solid var(--rule); border-radius:2.5px; vertical-align:-2pt; background:#fff; }
+
+/* Day foot */
+.dayfoot { border-top:1.5px solid var(--rule); margin-top:10pt; padding-top:5pt;
+  font-family:"Rubik"; font-size:9pt; color:var(--slate); }
+.dayfoot .blank.full { display:inline-block; width:52%; min-width:120pt; }
+
+/* Script practice row */
+.scriptrow { background:var(--grey-bg); border-left:4px solid #9aa7b6; border-radius:5px;
+  padding:7pt 10pt 6pt 10pt; margin:9pt 0; break-inside:avoid; }
+.tracerow { margin:3pt 0 4pt 0; }
+.traceglyph { font-family:"Noto Sans Hebrew"; font-size:26pt; color:var(--ink); display:inline-block;
+  width:34pt; text-align:center; line-height:1.15; }
+.traceglyph.pale { color:#c6d0da; }
+.tracebox { display:inline-block; width:30pt; height:30pt; border:1px dashed #b7c0cc; border-radius:3px; vertical-align:bottom; margin:0 2pt; }
+.scriptrow .he { font-size:14pt; letter-spacing:.12em; }
+.prompt { font-family:"Rubik"; font-size:9.4pt; margin:3pt 0; }
+
+/* Self-test + scoring */
+.selftest { border:2px solid var(--navy); border-radius:6px; padding:9pt 12pt; margin:9pt 0; }
+.selftest .exhead { border-bottom-color:#e3e8ee; }
+.scorebox { background:var(--blue-bg); border-radius:4px; font-family:"Rubik"; font-weight:600;
+  color:var(--navy-2); font-size:10pt; padding:6pt 9pt; margin-top:7pt; }
+.scoreslot { display:inline-block; width:34pt; border-bottom:1.5px solid var(--navy-2); height:11pt; }
+
+/* Mock / rubric sheets */
+table.rubric { width:100%; border-collapse:collapse; font-family:"Rubik"; font-size:8.8pt; margin:6pt 0; }
+table.rubric th { background:var(--navy); color:#fff; font-size:8pt; padding:3.5pt 6pt; text-align:left; }
+table.rubric td { border:1px solid var(--rule); padding:3.5pt 6pt; vertical-align:top; }
+table.rubric td.pts { width:26pt; text-align:center; vertical-align:middle; background:#fff; }
+table.rubric tr { break-inside: avoid; }
+
+/* Tracker */
+table.habit { width:100%; border-collapse:collapse; font-family:"Rubik"; font-size:8.4pt; }
+table.habit th { background:var(--navy); color:#fff; padding:3pt 4pt; font-size:7.6pt; }
+table.habit td { border:1px solid var(--rule); height:15pt; text-align:center; }
+table.habit td.wklabel { background:#fafbfc; font-weight:600; color:var(--navy-2); width:54pt; }
+
+/* Answer key */
+.anspart { }
+.anskey { column-count:2; column-gap:18pt; font-size:8.6pt; }
+.anskey p { margin:0 0 5pt 0; text-align:left; break-inside:avoid; line-height:1.45; }
+.anskey b { font-family:"Rubik"; color:var(--navy-2); font-size:8.4pt; }
+.anskey i { color:var(--slate); }
+
+/* Workbook day pages: allow flowing; each day starts on a new page (.day handles it). */
+.wb .box { margin:7pt 0; }

@@ -1,0 +1,120 @@
+@page { size: letter; margin: 0.55in 0.6in 0.7in 0.6in;
+  @bottom-center { content: "80/20 Hebrew · Cursive Workbook   —   " counter(page);
+    font-family: Rubik; font-size: 8pt; letter-spacing: 0.06em; color: #8a97a6; } }
+@page cover { margin: 0; background: #16324f; @bottom-center { content: none; } }
+@page certp { margin: 0; background: #16324f; @bottom-center { content: none; } }
+body { font-family: Rubik; color: #1c2430; font-size: 10pt; margin: 0; }
+.pb { page-break-before: always; }
+
+/* ---- brand type ---- */
+h2 { color: #16324f; font-size: 18pt; font-weight: 700; margin: 0 0 5pt 0; }
+h3 { color: #16324f; font-size: 12pt; font-weight: 700; margin: 10pt 0 3pt 0; }
+.ph { color: #3a6ea5; font-size: 10pt; font-weight: 700; letter-spacing: 0.1em; margin: 0 0 8pt 0; }
+p { line-height: 1.45; margin: 4pt 0; }
+.note { font-size: 8.5pt; color: #8a97a6; font-style: italic; }
+.box { background: #eef3fa; border-left: 3pt solid #3a6ea5; padding: 8pt 11pt; margin: 8pt 0; }
+.box b { color: #16324f; }
+.cur { font-family: "Ktav Yad CLM"; font-style: italic; font-weight: 700; direction: rtl; unicode-bidi: isolate; font-size: 13pt; }
+.prn { font-family: "Noto Sans Hebrew"; direction: rtl; unicode-bidi: isolate; }
+
+/* ---- ruling: fixed three-line rows ---- */
+.rr { position: relative; margin: 0 0 4pt 0; page-break-inside: avoid; }
+.rl { position: absolute; left: 0; right: 0; height: 0; }
+.rtop  { border-top: 0.9pt solid #d8dee6; }
+.rmid  { border-top: 1.0pt dotted #8a97a6; }
+.rbase { border-top: 1.4pt solid #8a97a6; }
+.olg { position: absolute; }
+.olg img, .olg svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.rkey { position: absolute; left: 2pt; top: 4pt; font-family: "Noto Sans Hebrew"; font-size: 10pt; color: #b7c0cc; direction: rtl; }
+.anno { position: absolute; font-size: 7.5pt; color: #3a6ea5; letter-spacing: 0.04em; }
+
+/* ---- day furniture ---- */
+.dhead { width: 100%; border-collapse: collapse; margin-bottom: 8pt; border-bottom: 1.6pt solid #16324f; }
+.dhead td { vertical-align: middle; padding-bottom: 6pt; }
+.db-c { width: 60pt; }
+.dbadge { width: 50pt; height: 50pt; border-radius: 25pt; background: #16324f; color: #fff; text-align: center; }
+.dbadge .dl { font-size: 7pt; letter-spacing: 0.22em; padding-top: 9pt; color: #9fc0e8; }
+.dbadge .dn { font-size: 20pt; font-weight: 800; line-height: 1; }
+.dwk { font-size: 9pt; letter-spacing: 0.12em; color: #3a6ea5; font-weight: 700; margin-bottom: 3pt; }
+.chip { display: inline-block; background: #eef3fa; border-radius: 4pt; padding: 2pt 7pt; margin-left: 4pt; text-align: center; }
+.chip-c { font-family: "Ktav Yad CLM"; font-style: italic; font-weight: 700; font-size: 19pt; color: #16324f; line-height: 1.2; }
+.chip-p { font-family: "Noto Sans Hebrew"; font-size: 8.5pt; color: #8a97a6; }
+.dd-c { width: 150pt; text-align: right; }
+.ddate { font-size: 8.5pt; color: #4a5666; }
+.pdots { margin-top: 4pt; }
+.pd { display: inline-block; width: 4.4pt; height: 4.4pt; border-radius: 3pt; border: 0.7pt solid #9aa7b6; margin-left: 1.3pt; }
+.pf { background: #16324f; border-color: #16324f; }
+
+.slab { font-size: 8.5pt; font-weight: 700; letter-spacing: 0.09em; color: #3a6ea5; margin: 6pt 0 3pt 0; page-break-after: avoid; }
+.teach { page-break-inside: avoid; margin-bottom: 8pt; }
+.lintro { width: 100%; border-collapse: collapse; margin-bottom: 2pt; }
+.lintro td { vertical-align: middle; }
+.li-d { width: 74pt; height: 44pt; }
+.li-t { font-size: 10.5pt; padding-left: 6pt; }
+.li-t b { color: #16324f; font-size: 12pt; }
+.li-n { font-size: 8.5pt; color: #8a97a6; font-style: italic; }
+.li-p { width: 46pt; text-align: center; }
+.li-p .prn { font-size: 20pt; color: #9aa7b6; }
+.li-pl { font-size: 6.5pt; color: #9aa7b6; letter-spacing: 0.1em; }
+.diag { position: relative; display: inline-block; }
+.diag img, .diag svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+
+.tip { background: #dbe8f6; border-radius: 4pt; padding: 6pt 10pt; font-size: 9pt; line-height: 1.4; margin: 8pt 0 4pt 0; color: #16324f; }
+.tip .tk { font-weight: 800; color: #3a6ea5; letter-spacing: 0.14em; font-size: 8pt; margin-right: 8pt; }
+.wcap { font-size: 9.5pt; margin: 4pt 0 1pt 0; page-break-after: avoid; }
+.wcap .prn { font-size: 12pt; color: #4a5666; }
+.tl { color: #3a6ea5; font-weight: 600; }
+.win { border-top: 1pt solid #16324f; margin-top: 8pt; padding-top: 5pt; font-size: 9pt; color: #4a5666; }
+.wk { margin-right: 10pt; color: #8a97a6; }
+.wlab { font-weight: 700; color: #16324f; margin-right: 5pt; }
+.wline { display: inline-block; width: 150pt; border-bottom: 0.8pt solid #9aa7b6; height: 8pt; }
+.c5 { letter-spacing: 0.25em; color: #3a6ea5; }
+.tailgrp { page-break-inside: avoid; }
+.passage { font-family: "Ktav Yad CLM"; font-style: italic; font-weight: 700; font-size: 15pt; line-height: 1.9;
+  color: #43536a; background: #f4f6f8; border-radius: 4pt; padding: 8pt 12pt; direction: rtl; }
+
+/* checkpoint grid */
+.ckgrid { width: 100%; border-collapse: collapse; margin-bottom: 6pt; }
+.ck { border: 0.75pt solid #d8dee6; text-align: center; padding: 3pt 2pt 2pt 2pt; }
+.ckg { font-family: "Ktav Yad CLM"; font-style: italic; font-weight: 700; font-size: 13pt; color: #16324f; direction: rtl; }
+.ckr { margin-top: 2pt; }
+.ckc { display: inline-block; width: 5.5pt; height: 5.5pt; border: 0.7pt solid #9aa7b6; border-radius: 4pt; margin: 0 1.5pt; }
+.cke { border: 0.75pt solid #eef3fa; }
+
+/* progress map */
+.mapband { background: #eef3fa; border-radius: 6pt; padding: 8pt 12pt; margin: 8pt 0; }
+.mapwk { font-size: 9pt; font-weight: 800; letter-spacing: 0.12em; color: #3a6ea5; margin-bottom: 4pt; }
+.maprow { width: 100%; border-collapse: collapse; }
+.stopc { text-align: center; width: 16.6%; }
+.stop { width: 26pt; height: 26pt; border-radius: 14pt; border: 1.6pt solid #16324f; color: #16324f;
+  font-weight: 800; font-size: 11pt; line-height: 24pt; text-align: center; margin: 0 auto; background: #fff; }
+.stop.big { width: 34pt; height: 34pt; border-radius: 18pt; line-height: 32pt; font-size: 13pt; border-width: 2.2pt; }
+.stopl { font-size: 6.5pt; letter-spacing: 0.08em; color: #a63a4f; font-weight: 700; margin-top: 2pt; height: 8pt; }
+
+/* wall chart */
+.wchart { width: 100%; border-collapse: collapse; }
+.wc { border: 0.75pt solid #d8dee6; text-align: center; padding: 5pt 2pt; width: 20%; }
+.wcd { height: 36pt; }
+.wcn { font-size: 8.5pt; font-weight: 700; color: #16324f; margin-top: 2pt; }
+.wcs { font-size: 7pt; color: #8a97a6; }
+.wcp { font-size: 11pt; color: #9aa7b6; }
+.wcleg { font-size: 8pt; color: #4a5666; direction: ltr; }
+
+/* cover & certificate */
+.cover { page: cover; height: 11in; padding: 1.1in 0.9in; box-sizing: border-box; }
+.kicker { letter-spacing: .3em; font-size: 10pt; color: #9fc0e8; }
+.cover h1 { font-weight: 800; color: #fff; font-size: 42pt; line-height: 1.06; margin: 12mm 0 0 0; }
+.hebig { font-family: "Ktav Yad CLM"; font-style: italic; font-weight: 700; color: #9fc0e8; font-size: 46pt; margin-top: 10mm; }
+.cover .sub { font-weight: 300; font-size: 14.5pt; color: #dbe8f6; margin-top: 7mm; line-height: 1.55; }
+.cstrip { font-family: "Ktav Yad CLM"; font-style: italic; font-weight: 700; color: #35597f; font-size: 19pt;
+  margin-top: 14mm; line-height: 2.1; letter-spacing: 0.1em; }
+.by { color: #9aa7b6; font-size: 10.5pt; margin-top: 12mm; letter-spacing: 0.14em; }
+.cert { page: certp; height: 11in; padding: 1.4in 1in; box-sizing: border-box; }
+.certin { border: 2pt solid #9fc0e8; border-radius: 8pt; height: 100%; padding: 0.8in 0.7in; box-sizing: border-box; text-align: center; }
+.certt { font-size: 30pt; font-weight: 800; color: #fff; margin: 10mm 0 8mm 0; }
+.certb { font-size: 12pt; color: #dbe8f6; line-height: 1.6; }
+.certname { border-bottom: 1pt solid #9fc0e8; width: 60%; margin: 10mm auto; height: 24pt; }
+.certsig { width: 80%; margin: 12mm auto 0 auto; border-collapse: collapse; }
+.certsig td { width: 50%; padding: 0 20pt; }
+.sig { border-bottom: 0.9pt solid #9fc0e8; height: 18pt; }
+.sigc { font-size: 8.5pt; color: #9aa7b6; margin-top: 3pt; letter-spacing: 0.08em; }

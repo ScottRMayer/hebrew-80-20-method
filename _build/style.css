@@ -1,0 +1,185 @@
+/* ============================================================
+   THE 80/20 HEBREW METHOD — Coursebook stylesheet
+   Clean modern textbook. WeasyPrint paged media.
+   ============================================================ */
+
+:root {
+  --navy:      #16324f;
+  --navy-2:    #24466a;
+  --ink:       #1c2430;
+  --slate:     #4a5666;
+  --rule:      #d8dee6;
+  --paper:     #ffffff;
+  --amber:     #b8860b;
+  --amber-bg:  #fdf6e3;
+  --teal:      #1f7a7a;
+  --teal-bg:   #e9f5f5;
+  --blue-bg:   #eef3fa;
+  --blue-line: #3a6ea5;
+  --rose:      #a63a4f;
+  --rose-bg:   #fbecef;
+  --green:     #2e7d4f;
+  --green-bg:  #e9f5ee;
+  --grey-bg:   #f4f6f8;
+}
+
+/* ---------- Page geometry ---------- */
+@page {
+  size: Letter;
+  margin: 20mm 18mm 20mm 18mm;
+  @bottom-center {
+    content: counter(page);
+    font-family: "Rubik"; font-size: 9pt; color: #8a97a6;
+    padding-top: 4mm;
+  }
+  @top-center {
+    content: string(runhead);
+    font-family: "Rubik"; font-size: 8pt; letter-spacing: 0.06em;
+    color: #97a3b2; text-transform: uppercase;
+    padding-bottom: 3mm;
+  }
+}
+@page :first { @top-center { content: none; } @bottom-center { content: none; } }
+@page cover { margin: 0; @top-center{content:none;} @bottom-center{content:none;} }
+@page part  { @top-center{content:none;} }
+
+* { box-sizing: border-box; }
+html { font-size: 10.5pt; }
+body {
+  font-family: "Liberation Serif", "Noto Sans Hebrew", Georgia, serif;
+  color: var(--ink);
+  line-height: 1.5;
+  margin: 0;
+  hyphens: none;
+}
+p { margin: 0 0 7pt 0; text-align: justify; }
+strong { font-weight: 700; }
+em { font-style: italic; }
+
+.he { font-family: "Noto Sans Hebrew","Liberation Serif", serif; direction: rtl; unicode-bidi: isolate; font-size: 1.02em; }
+.he-lg { font-family: "Frank Ruhl Libre","Noto Sans Hebrew", serif; direction: rtl; unicode-bidi: isolate; }
+.tl { font-style: italic; color: #2a3340; }
+.gl { color: var(--slate); }
+
+h1,h2,h3,h4,h5 { font-family: "Rubik"; color: var(--navy); line-height:1.15; font-weight:700; }
+h2 { font-size: 20pt; margin: 0 0 4pt 0; }
+h3 { font-size: 14pt; margin: 16pt 0 5pt 0; color: var(--navy-2); }
+h4 { font-size: 11.5pt; margin: 11pt 0 3pt 0; color: var(--navy-2); letter-spacing:.01em; }
+h5 { font-size: 10pt; margin: 8pt 0 2pt 0; color: var(--slate); text-transform: uppercase; letter-spacing:.08em; }
+
+.cover {
+  page: cover; break-after: page;
+  height: 100vh; background: var(--navy); color: #fff;
+  padding: 34mm 24mm; position: relative;
+}
+.cover .kicker { font-family:"Rubik"; letter-spacing:.32em; text-transform:uppercase; font-size:10pt; color:#9fc0e8; }
+.cover h1 { font-family:"Rubik"; font-weight:800; color:#fff; font-size:48pt; line-height:1.02; margin:14mm 0 0 0; }
+.cover .sub { font-family:"Rubik"; font-weight:300; font-size:18pt; color:#dbe8f6; margin-top:6mm; }
+.cover .heb-hero { font-family:"Frank Ruhl Libre"; direction:rtl; font-size:120pt; color:#2f5a86; position:absolute; right:22mm; bottom:44mm; line-height:1; }
+.cover .byline { position:absolute; bottom:26mm; left:24mm; font-family:"Rubik"; font-size:13pt; color:#fff; }
+.cover .byline small { display:block; color:#9fc0e8; font-size:9.5pt; letter-spacing:.12em; text-transform:uppercase; margin-top:3mm; }
+
+.part {
+  page: part; break-before: page; break-after: page;
+  background: var(--navy); color:#fff; min-height: 150mm;
+  padding: 40mm 24mm 24mm 24mm;
+}
+.part .pnum { font-family:"Rubik"; letter-spacing:.3em; text-transform:uppercase; font-size:11pt; color:#9fc0e8; }
+.part h2 { color:#fff; font-size:34pt; font-weight:800; margin:8mm 0 6mm 0; }
+.part .pdesc { font-size:13pt; color:#dbe8f6; max-width: 130mm; line-height:1.5; font-family:"Rubik"; font-weight:300; }
+.part .pmeta { margin-top:14mm; font-family:"Rubik"; font-size:10pt; color:#bcd2ea; border-top:1px solid #35597f; padding-top:6mm; }
+
+.chapter { break-before: page; }
+.chap-kicker { font-family:"Rubik"; text-transform:uppercase; letter-spacing:.18em; font-size:9pt; color:var(--teal); font-weight:600; }
+.rule { border:0; border-top:2px solid var(--navy); margin:3pt 0 12pt 0; }
+
+.day { break-before: page; }
+.day-head .dnum { string-set: runhead content(); }
+.rh { string-set: runhead content(); }
+.day-head {
+  border-top: 3px solid var(--navy);
+  padding-top: 6pt; margin-bottom: 8pt;
+  display: flex; justify-content: space-between; align-items: flex-start;
+}
+.day-head .dnum { font-family:"Rubik"; font-weight:800; color:var(--navy); font-size:30pt; line-height:.9; }
+.day-head .dmeta { text-align:right; font-family:"Rubik"; font-size:8.5pt; color:var(--slate); }
+.day-head .dmeta .wk { display:inline-block; background:var(--blue-bg); color:var(--navy-2); border-radius:3px; padding:1.5pt 6pt; font-weight:600; letter-spacing:.04em; }
+.day-head .dmeta .tutor { background:var(--teal-bg); color:var(--teal); }
+.day-head .dmeta .mock { background:var(--rose-bg); color:var(--rose); }
+.day-focus { font-family:"Rubik"; font-weight:600; font-size:13pt; color:var(--ink); margin: 2pt 0 1pt 0; }
+.day-oneline { font-size:10pt; color:var(--slate); margin-bottom:9pt; font-style:italic; }
+
+table.sched { width:100%; border-collapse:collapse; margin:6pt 0 10pt 0; font-family:"Rubik"; font-size:8.6pt; }
+table.sched td { border:1px solid var(--rule); padding:3pt 6pt; vertical-align:top; }
+table.sched td.mins { width:52pt; color:var(--teal); font-weight:600; white-space:nowrap; background:var(--teal-bg); }
+table.sched td.blk b { color:var(--navy-2); }
+
+.box { border-radius:5px; padding:9pt 12pt 8pt 12pt; margin:9pt 0; break-inside: avoid; }
+.box h4, .box h5 { margin-top:0; }
+.box .boxlabel { font-family:"Rubik"; font-weight:700; font-size:8.5pt; text-transform:uppercase; letter-spacing:.1em; display:block; margin-bottom:4pt; }
+.box.drill   { background:var(--blue-bg); border-left:4px solid var(--blue-line); }
+.box.drill   .boxlabel { color:var(--blue-line); }
+.box.dialog  { background:var(--grey-bg); border-left:4px solid var(--slate); }
+.box.dialog  .boxlabel { color:var(--slate); }
+.box.tutor   { background:var(--teal-bg); border-left:4px solid var(--teal); }
+.box.tutor   .boxlabel { color:var(--teal); }
+.box.check   { background:var(--amber-bg); border-left:4px solid var(--amber); }
+.box.check   .boxlabel { color:var(--amber); }
+.box.repair  { background:var(--rose-bg); border-left:4px solid var(--rose); }
+.box.repair  .boxlabel { color:var(--rose); }
+.box.note    { background:var(--grey-bg); border-left:4px solid #9aa7b6; }
+.box.note    .boxlabel { color:var(--slate); }
+.box.win     { background:var(--green-bg); border-left:4px solid var(--green); }
+.box.win     .boxlabel { color:var(--green); }
+
+.script { font-family:"Rubik"; font-size:9.4pt; line-height:1.55; }
+.script .role { display:inline-block; width:18pt; margin-left:-18pt; color:var(--navy); font-weight:700; }
+.script .line { padding-left:18pt; margin:1.5pt 0; }
+.script .stage { color:var(--slate); font-style:italic; }
+.script .en { color:var(--slate); font-size:8.6pt; }
+
+ul.sent, ol.sent { margin:3pt 0 3pt 0; padding-left:16pt; }
+ul.sent li, ol.sent li { margin:2.5pt 0; font-family:"Rubik"; font-size:9.4pt; }
+ul.sent li .gl, ol.sent li .gl { font-size:8.6pt; }
+.arrow { color:var(--blue-line); font-weight:700; padding:0 2pt; }
+
+table.vocab { width:100%; border-collapse:collapse; margin:6pt 0 8pt 0; font-size:9.2pt; }
+table.vocab th { background:var(--navy); color:#fff; font-family:"Rubik"; font-weight:600; font-size:8pt; text-transform:uppercase; letter-spacing:.05em; text-align:left; padding:3pt 6pt; }
+table.vocab td { border-bottom:1px solid var(--rule); padding:3pt 6pt; vertical-align:top; }
+table.vocab td.n { width:26pt; color:#9aa7b6; font-family:"Rubik"; font-size:8pt; }
+table.vocab td.h { width:70pt; }
+table.vocab td.h .he { font-size:1.12em; }
+table.vocab td.t { width:96pt; }
+table.vocab td.t .tl { font-style:normal; font-family:"Rubik"; font-weight:500; color:var(--navy-2); font-size:9pt; }
+table.vocab tr:nth-child(even) td { background:#fafbfc; }
+
+table.ref { width:100%; border-collapse:collapse; margin:8pt 0; font-size:9.2pt; }
+table.ref th { background:var(--navy); color:#fff; font-family:"Rubik"; font-weight:600; font-size:8pt; text-transform:uppercase; letter-spacing:.04em; text-align:left; padding:4pt 7pt; }
+table.ref td { border-bottom:1px solid var(--rule); padding:3.5pt 7pt; vertical-align:top; }
+table.ref tr:nth-child(even) td { background:#fafbfc; }
+table.ref td .tl { font-style:normal; font-family:"Rubik"; color:var(--navy-2); }
+table.ref .he { font-size:1.1em; }
+
+.wk-checklist { list-style:none; padding:0; margin:6pt 0; }
+.wk-checklist li { font-family:"Rubik"; font-size:9.6pt; padding:4pt 0 4pt 22pt; border-bottom:1px dotted var(--rule); position:relative; }
+.wk-checklist li::before { content:""; position:absolute; left:0; top:4.5pt; width:11pt; height:11pt; border:1.5px solid var(--slate); border-radius:2.5px; }
+.blank { border-bottom:1px solid #b7c0cc; display:inline-block; min-width:40pt; }
+.rowline { border-bottom:1px solid #cfd6de; height:16pt; }
+
+.lead { font-size:11.5pt; color:var(--slate); line-height:1.55; margin-bottom:10pt; }
+.small { font-size:8.6pt; color:var(--slate); }
+.tag { font-family:"Rubik"; font-size:7.5pt; font-weight:600; text-transform:uppercase; letter-spacing:.05em; padding:1pt 5pt; border-radius:3px; background:var(--blue-bg); color:var(--navy-2); }
+.kbd-day { font-family:"Rubik"; font-weight:700; color:var(--navy); }
+hr.soft { border:0; border-top:1px solid var(--rule); margin:10pt 0; }
+.center { text-align:center; }
+blockquote { margin:8pt 0; padding:6pt 12pt; border-left:3px solid var(--amber); background:var(--amber-bg); font-style:italic; color:#5a4a1e; }
+
+.toc h2 { margin-bottom:10pt; }
+.toc ul { list-style:none; padding:0; margin:0 0 6pt 0; }
+.toc li { padding:0; border-bottom:1px dotted var(--rule); }
+.toc li.sub { border-bottom:none; padding:0 0 2pt 14pt; }
+.toc li.sub span { color:var(--slate); font-size:9pt; font-style:italic; }
+/* Only the TOC contains <a> links, so global anchor styling is safe. */
+a { display:flex; justify-content:space-between; align-items:baseline; color:var(--ink) !important; text-decoration:none !important; font-family:"Rubik"; font-size:10pt; padding:3.6pt 0; }
+a::after { content: target-counter(attr(href url), page); color:var(--slate); font-size:9pt; padding-left:10pt; white-space:nowrap; font-weight:500; }
+.toc h5 { margin-top:13pt; color:var(--teal); }
